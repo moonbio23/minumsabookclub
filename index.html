@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>민음사 아카이브 · MINUMSA ARCHIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Italiana&display=swap" rel="stylesheet">
+<style>
+  /* ═══════════════════════════════════════════════════════════════
+     민음사 아카이브 · 고서재 테마
+     Sophisticated Brown · Leather · Parchment · Gold
+     ═══════════════════════════════════════════════════════════════ */
+
+  :root {
+    /* 기본 팔레트 */
+    --ink:          #2A1810;
+    --ink-soft:     #3D2818;
+    --paper:        #F3E9D3;
+    --paper-warm:   #EADBB8;
+    --paper-deep:   #DCC89E;
+    --parchment:    #E8DAB8;
+    --gold:         #B8935A;
+    --gold-soft:    #C9A875;
+    --gold-deep:    #8B6B3A;
+    --gold-ink:     #6B4E2A;
+    --cream:        #FBF5E6;
+
+    /* 시리즈별 색 (모두 브라운 계열) */
+    --c-classic:    #6B2C2C; /* 세계문학전집 — 적갈 가죽 */
+    --c-classic-2:  #4A1818;
+    --c-ssonsal:    #B8612E; /* 쏜살문고 — 테라코타 */
+    --c-ssonsal-2:  #8A3F16;
+    --c-young:      #C4913D; /* 오늘의젊은작가 — 앰버 */
+    --c-young-2:    #8B5E1F;
+    --c-poem:       #4A5D3E; /* 세계시인선 — 모스 그린 브라운 */
+    --c-poem-2:     #2E3D26;
+    --c-club:       #7A5A32; /* 2026 북클럽 에디션 — 앤틱 브라스 */
+    --c-club-2:     #5A3E1E;
+
+    /* 그림자 / 보더 */
+    --shadow-soft:  0 2px 8px rgba(42,24,16,0.08);
+    --shadow-book:  0 10px 30px -8px rgba(42,24,16,0.35),
+                    0 4px 12px -4px rgba(42,24,16,0.25);
+    --shadow-lift:  0 20px 40px -10px rgba(42,24,16,0.45),
+                    0 8px 20px -6px rgba(42,24,16,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* 종이 질감 — 미세한 노이즈 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(139,107,58,0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(107,44,44,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 50% 90%, rgba(139,107,58,0.03) 0%, transparent 40%);
+  }
+
+  /* 종이결 텍스쳐 */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0 0.1 0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .wrap { position: relative; z-index: 2; }
+
+  /* ═══════════════════════════════════════════════════════════════
+     헤더 · 타이포그래피 중심의 간판
+     ═══════════════════════════════════════════════════════════════ */
+  header {
+    padding: 70px 20px 40px;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid rgba(139,107,58,0.2);
+    margin-bottom: 40px;
+  }
+
+  .masthead-top {
+    font-family: 'Italiana', 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.6em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .masthead-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: 800;
+    font-size: clamp(38px, 6vw, 68px);
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .masthead-title .amp {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold-deep);
+    margin: 0 8px;
+  }
+
+  .masthead-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--ink-soft);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin-bottom: 30px;
+  }
+
+  /* 장식 구분선 */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 auto 25px;
+    color: var(--gold-deep);
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .ornament-symbol {
+    font-size: 18px;
+    letter-spacing: 4px;
+  }
+
+  .description {
+    font-family: 'Gowun Batang', serif;
+    font-size: 14px;
+    color: var(--gold-ink);
+    letter-spacing: 0.05em;
+  }
+
+  /* 통계 */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Gowun Batang', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     검색바 · 필터
+     ═══════════════════════════════════════════════════════════════ */
+  .toolbar {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+  }
+
+  .search-wrap {
+    max-width: 520px;
+    margin: 0 auto 35px;
+    position: relative;
+  }
+
+  #searchInput {
+    width: 100%;
+    padding: 16px 20px 16px 52px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1px solid rgba(139,107,58,0.3);
+    border-radius: 0;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 1px 3px rgba(42,24,16,0.05);
+    letter-spacing: 0.02em;
+  }
+
+  #searchInput::placeholder {
+    color: rgba(107,78,42,0.5);
+    font-style: italic;
+  }
+
+  #searchInput:focus {
+    border-color: var(--gold-deep);
+    background: #fff;
+    box-shadow: inset 0 1px 3px rgba(42,24,16,0.05),
+                0 0 0 3px rgba(184,147,90,0.15);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold-deep);
+    font-size: 16px;
+    pointer-events: none;
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .filter-btn {
+    padding: 10px 22px;
+    font-family: 'Gowun Batang', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid rgba(139,107,58,0.35);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .filter-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+
+  .filter-btn:hover {
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+  .filter-btn:hover::before {
+    transform: translateY(0);
+  }
+
+  .filter-btn.active {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  .filter-btn .count {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    margin-left: 6px;
+    opacity: 0.7;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     결과 메타 정보
+     ═══════════════════════════════════════════════════════════════ */
+  .result-meta {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'Gowun Batang', serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(139,107,58,0.15);
+    padding-bottom: 15px;
+  }
+
+  .result-meta .result-label { font-weight: 700; }
+  .result-meta .result-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink);
+    letter-spacing: 0;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     책 그리드 · 책 카드
+     ═══════════════════════════════════════════════════════════════ */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 45px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 30px 80px;
+  }
+
+  .book-card {
+    cursor: pointer;
+    position: relative;
+    animation: fadeUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 책 표지 — CSS로 그린 실제 책 느낌 */
+  .cover {
+    aspect-ratio: 2/3;
+    width: 100%;
+    position: relative;
+    box-shadow: var(--shadow-book);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    overflow: hidden;
+    background: var(--series-color, var(--ink));
+    color: var(--paper);
+  }
+
+  /* 책등(스파인) 효과 — 왼쪽 세로 라인 */
+  .cover::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: linear-gradient(
+      90deg,
+      rgba(0,0,0,0.25) 0%,
+      rgba(0,0,0,0.05) 60%,
+      rgba(255,255,255,0.1) 100%
+    );
+    z-index: 2;
+  }
+
+  /* 종이 질감 오버레이 */
+  .cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.15 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .book-card:hover .cover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* 표지 내부 레이아웃 */
+  .cover-inner {
+    position: absolute;
+    inset: 0;
+    padding: 22px 18px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    z-index: 3;
+  }
+
+  .cover-series {
+    font-family: 'Gowun Batang', serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    opacity: 0.85;
+    text-transform: uppercase;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cover-series .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    opacity: 0.9;
+  }
+
+  .cover-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: 700;
+    font-size: 19px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .cover-title.long { font-size: 16px; }
+  .cover-title.extra-long { font-size: 14px; }
+
+  .cover-divider {
+    width: 30px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+    margin: 12px 0 10px;
+  }
+
+  .cover-author {
+    font-family: 'Gowun Batang', serif;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+    word-break: keep-all;
+  }
+
+  .cover-publisher {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    margin-top: 8px;
+    opacity: 0.65;
+  }
+
+  /* 카드 하단 정보 */
+  .card-info {
+    margin-top: 16px;
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  .card-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--ink);
+    word-break: keep-all;
+    line-height: 1.35;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-author {
+    font-family: 'Gowun Batang', serif;
+    font-size: 11.5px;
+    color: var(--gold-ink);
+    letter-spacing: 0.02em;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     Empty state
+     ═══════════════════════════════════════════════════════════════ */
+  .empty-state {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--gold-deep);
+  }
+  .empty-symbol {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 60px;
+    opacity: 0.4;
+  }
+  .empty-text {
+    font-family: 'Gowun Batang', serif;
+    margin-top: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     모달 — 펼쳐진 책 느낌
+     ═══════════════════════════════════════════════════════════════ */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(42, 24, 16, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    animation: modalFade 0.3s ease;
+  }
+
+  @keyframes modalFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-paper {
+    background: var(--cream);
+    max-width: 640px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 60px 55px 50px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    animation: pageOpen 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background-image:
+      radial-gradient(ellipse at top left, rgba(184,147,90,0.08), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(107,44,44,0.05), transparent 50%);
+  }
+
+  @keyframes pageOpen {
+    from { opacity: 0; transform: scale(0.94) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* 장식 모서리 */
+  .modal-paper::before,
+  .modal-paper::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-color: var(--gold-deep);
+    border-style: solid;
+  }
+  .modal-paper::before {
+    top: 18px; left: 18px;
+    border-width: 1px 0 0 1px;
+  }
+  .modal-paper::after {
+    bottom: 18px; right: 18px;
+    border-width: 0 1px 1px 0;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--gold-deep);
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s, transform 0.2s;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  .close-btn:hover { color: var(--ink); transform: rotate(90deg); }
+
+  .modal-series {
+    font-family: 'Gowun Batang', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .modal-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: 800;
+    font-size: clamp(26px, 4vw, 34px);
+    color: var(--ink);
+    text-align: center;
+    word-break: keep-all;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .modal-author {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--gold-ink);
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .modal-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 30px 0;
+    color: var(--gold);
+  }
+  .modal-ornament::before,
+  .modal-ornament::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    max-width: 80px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .modal-ornament span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold-deep);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .quote {
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: 400;
+    font-size: clamp(17px, 2.4vw, 21px);
+    line-height: 1.8;
+    color: var(--ink);
+    text-align: center;
+    word-break: keep-all;
+    letter-spacing: -0.005em;
+    position: relative;
+    padding: 0 25px;
+  }
+
+  .quote::before {
+    content: """;
+    position: absolute;
+    top: -25px;
+    left: -5px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.4;
+  }
+  .quote::after {
+    content: """;
+    position: absolute;
+    bottom: -55px;
+    right: -5px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.4;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     Footer
+     ═══════════════════════════════════════════════════════════════ */
+  footer {
+    text-align: center;
+    padding: 40px 20px 30px;
+    border-top: 1px solid rgba(139,107,58,0.2);
+    margin-top: 40px;
+  }
+  .footer-mark {
+    font-family: 'Italiana', serif;
+    font-size: 14px;
+    letter-spacing: 0.5em;
+    color: var(--gold-deep);
+    margin-bottom: 8px;
+  }
+  .footer-text {
+    font-family: 'Gowun Batang', serif;
+    font-size: 11px;
+    color: var(--gold-ink);
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     ★ 서재 만들기 — 선택 모드
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* 모드 토글 버튼 */
+  .mode-toggle-wrap {
+    text-align: center;
+    margin-top: 28px;
+  }
+  .mode-toggle {
+    font-family: 'Gowun Batang', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold-deep);
+    background: transparent;
+    border: none;
+    padding: 10px 4px 12px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.25s ease;
+  }
+  .mode-toggle::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 1px;
+    background: var(--gold-deep);
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+  .mode-toggle:hover { color: var(--ink); }
+  .mode-toggle:hover::after {
+    width: 80%;
+    background: var(--ink);
+  }
+  .mode-toggle .arrow {
+    display: inline-block;
+    margin-left: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    transition: transform 0.3s ease;
+  }
+  .mode-toggle:hover .arrow { transform: translateX(4px); }
+
+  body.selection-mode .mode-toggle { color: var(--c-classic); }
+  body.selection-mode .mode-toggle::after {
+    background: var(--c-classic);
+    width: 80%;
+  }
+
+  /* 선택된 책 표시 */
+  .book-card.selected .cover {
+    box-shadow: 0 0 0 3px var(--gold), var(--shadow-lift);
+    transform: translateY(-4px);
+  }
+  .book-card .select-mark {
+    display: none;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    z-index: 5;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(42,24,16,0.3);
+    border: 2px solid var(--cream);
+  }
+  .book-card.selected .select-mark { display: flex; }
+
+  /* ═══ 하단 고정 선택 바 ═══ */
+  .selection-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 18px 30px;
+    z-index: 100;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 -15px 40px rgba(0,0,0,0.25);
+    border-top: 3px solid var(--gold);
+  }
+  body.selection-mode .selection-bar { transform: translateY(0); }
+  body.selection-mode main.grid { padding-bottom: 200px; }
+
+  .selection-bar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .selection-groups {
+    display: flex;
+    gap: 28px;
+    flex: 1;
+    min-width: 260px;
+    flex-wrap: wrap;
+  }
+
+  .sel-group { flex: 1; min-width: 230px; }
+
+  .sel-group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .sel-group-label {
+    font-family: 'Gowun Batang', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold-soft);
+    text-transform: uppercase;
+  }
+
+  .sel-group-progress {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--paper);
+  }
+  .sel-group-progress .done { color: var(--gold); }
+
+  .sel-thumbs { display: flex; gap: 6px; }
+  .sel-thumb {
+    width: 28px;
+    height: 42px;
+    background: var(--series-bg, var(--c-classic));
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .sel-thumb:hover { transform: translateY(-3px); }
+  .sel-thumb::before {
+    content: "";
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: rgba(0,0,0,0.25);
+  }
+  .sel-thumb-empty {
+    background: transparent;
+    border: 1px dashed rgba(251,245,230,0.25);
+    box-shadow: none;
+    cursor: default;
+  }
+  .sel-thumb-empty:hover { transform: none; }
+
+  .sel-actions { display: flex; gap: 10px; align-items: center; }
+
+  .sel-btn {
+    font-family: 'Gowun Batang', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 12px 22px;
+    border: 1px solid rgba(251,245,230,0.3);
+    background: transparent;
+    color: var(--paper);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .sel-btn:hover {
+    background: rgba(251,245,230,0.1);
+    border-color: var(--paper);
+  }
+  .sel-btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+  .sel-btn-primary:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold-soft);
+  }
+  .sel-btn-primary:disabled {
+    background: rgba(184,147,90,0.25);
+    color: rgba(251,245,230,0.4);
+    border-color: transparent;
+    cursor: not-allowed;
+  }
+
+  /* ═══ 토스트 ═══ */
+  .toast {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: var(--ink);
+    color: var(--cream);
+    padding: 14px 26px;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    z-index: 2000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    border-left: 3px solid var(--gold);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.2,0.8,0.2,1), opacity 0.3s ease;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ═══ 선택 완료 서재 모달 ═══ */
+  .library-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(42,24,16,0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 1500;
+    overflow-y: auto;
+    padding: 40px 20px;
+    animation: modalFade 0.4s ease;
+  }
+
+  .library-paper {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--cream);
+    padding: 60px 55px 50px;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    animation: pageOpen 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background-image:
+      radial-gradient(ellipse at top left, rgba(184,147,90,0.08), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(107,44,44,0.06), transparent 50%);
+  }
+  .library-paper::before,
+  .library-paper::after {
+    content: "";
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-color: var(--gold-deep);
+    border-style: solid;
+  }
+  .library-paper::before { top: 18px; left: 18px; border-width: 1px 0 0 1px; }
+  .library-paper::after { bottom: 18px; right: 18px; border-width: 0 1px 1px 0; }
+
+  .library-head { text-align: center; margin-bottom: 40px; }
+  .library-kicker {
+    font-family: 'Italiana', serif;
+    font-size: 12px;
+    letter-spacing: 0.5em;
+    color: var(--gold-deep);
+    margin-bottom: 14px;
+  }
+  .library-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 38px);
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 10px;
+    word-break: keep-all;
+  }
+  .library-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--gold-ink);
+  }
+
+  .library-section { margin-top: 40px; }
+  .library-section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .library-section-head::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .library-section-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--ink);
+    letter-spacing: 0.05em;
+  }
+  .library-section-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold-deep);
+  }
+
+  .library-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .library-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .library-item-cover {
+    width: 80px;
+    aspect-ratio: 2/3;
+    background: var(--series-bg, var(--c-classic));
+    position: relative;
+    box-shadow: var(--shadow-book);
+    padding: 10px 8px 8px 12px;
+    color: var(--paper);
+    display: flex;
+    flex-direction: column;
+  }
+  .library-item-cover::before {
+    content: "";
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: rgba(0,0,0,0.25);
+  }
+  .library-item-cover .cv-series {
+    font-family: 'Gowun Batang', serif;
+    font-size: 6px;
+    letter-spacing: 0.2em;
+    opacity: 0.85;
+    border-bottom: 0.5px solid currentColor;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+  }
+  .library-item-cover .cv-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: 700;
+    font-size: 9px;
+    line-height: 1.2;
+    word-break: keep-all;
+  }
+
+  .library-item-body .li-series {
+    font-family: 'Gowun Batang', serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 6px;
+  }
+  .library-item-body .li-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 4px;
+    word-break: keep-all;
+  }
+  .library-item-body .li-author {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--gold-ink);
+    margin-bottom: 12px;
+  }
+  .library-item-body .li-quote {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    word-break: keep-all;
+    padding-left: 14px;
+    border-left: 2px solid var(--gold);
+  }
+
+  .library-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(139,107,58,0.2);
+    flex-wrap: wrap;
+  }
+  .lib-btn {
+    font-family: 'Gowun Batang', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 13px 28px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .lib-btn:hover { background: var(--ink); color: var(--cream); }
+  .lib-btn.primary { background: var(--ink); color: var(--cream); }
+  .lib-btn.primary:hover { background: var(--c-classic); border-color: var(--c-classic); }
+
+  .library-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--gold-deep);
+    cursor: pointer;
+    line-height: 1;
+    background: none;
+    border: none;
+    transition: color 0.2s, transform 0.2s;
+  }
+  .library-close:hover { color: var(--ink); transform: rotate(90deg); }
+
+  /* ═══════════════════════════════════════════════════════════════
+     반응형
+     ═══════════════════════════════════════════════════════════════ */
+  @media (max-width: 640px) {
+    header { padding: 50px 20px 30px; }
+    .stats { gap: 25px; }
+    .stat-num { font-size: 22px; }
+    .grid {
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 30px 18px;
+      padding: 20px 16px 60px;
+    }
+    .cover-inner { padding: 16px 12px 12px 18px; }
+    .cover-title { font-size: 15px; }
+    .cover-title.long { font-size: 13px; }
+    .cover-title.extra-long { font-size: 11px; }
+    .cover-series { font-size: 8px; margin-bottom: 10px; }
+    .card-title { font-size: 13px; }
+    .card-author { font-size: 11px; }
+    .modal-paper { padding: 50px 30px 40px; }
+    .quote { padding: 0 10px; font-size: 17px; }
+    .quote::before, .quote::after { font-size: 50px; }
+    .result-meta { font-size: 11px; }
+
+    /* 서재 만들기 모바일 */
+    .selection-bar { padding: 14px 16px; }
+    .sel-group { min-width: 140px; }
+    .sel-group-label { font-size: 10px; }
+    .sel-group-progress { font-size: 14px; }
+    .sel-thumb { width: 22px; height: 33px; }
+    .sel-btn { padding: 10px 14px; font-size: 11px; }
+    body.selection-mode main.grid { padding-bottom: 260px; }
+    .library-paper { padding: 50px 24px 40px; }
+    .library-item { grid-template-columns: 60px 1fr; gap: 16px; }
+    .library-item-cover { width: 60px; padding: 7px 5px 5px 9px; }
+    .library-item-cover .cv-title { font-size: 7px; }
+    .library-item-body .li-title { font-size: 17px; }
+    .library-item-body .li-quote { font-size: 13.5px; padding-left: 10px; }
+  }
+
+  /* 스크롤바 */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--paper-warm); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--gold-deep);
+    border: 2px solid var(--paper-warm);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ══════════════════════════ 헤더 ══════════════════════════ -->
+  <header>
+    <div class="masthead-top">MINUMSA · ARCHIVE · SINCE 1966</div>
+    <h1 class="masthead-title">민음사 아카이브</h1>
+    <div class="masthead-subtitle">Archive of Timeless Literature &amp; 2026 Book Club</div>
+
+    <div class="ornament">
+      <span class="ornament-symbol">❦</span>
+    </div>
+
+    <p class="description">한 권의 책, 한 문장으로 열리는 서가</p>
+
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <!-- ══════════════════════════ 검색 / 필터 ══════════════════════════ -->
+  <section class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="책 제목이나 저자를 찾아보세요..." onkeyup="searchBooks()">
+    </div>
+
+    <div class="filter-row" id="filterRow">
+      <button class="filter-btn active" data-filter="전체">전체<span class="count" id="cnt-전체"></span></button>
+      <button class="filter-btn" data-filter="세계문학전집">세계문학전집<span class="count" id="cnt-세계문학전집"></span></button>
+      <button class="filter-btn" data-filter="쏜살문고">쏜살문고<span class="count" id="cnt-쏜살문고"></span></button>
+      <button class="filter-btn" data-filter="오늘의젊은작가">오늘의젊은작가<span class="count" id="cnt-오늘의젊은작가"></span></button>
+      <button class="filter-btn" data-filter="세계시인선">세계시인선<span class="count" id="cnt-세계시인선"></span></button>
+      <button class="filter-btn" data-filter="2026 북클럽 에디션">2026 북클럽<span class="count" id="cnt-2026 북클럽 에디션"></span></button>
+    </div>
+
+    <div class="mode-toggle-wrap">
+      <button class="mode-toggle" id="modeToggleBtn" onclick="toggleSelectionMode()">
+        <span id="modeToggleText">나만의 북클럽 서재 만들기</span><span class="arrow">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ 결과 메타 ══════════════════════════ -->
+  <div class="result-meta">
+    <span class="result-label" id="currentFilter">전체 도서</span>
+    <span class="result-count" id="resultCount">—</span>
+  </div>
+
+  <!-- ══════════════════════════ 책 그리드 ══════════════════════════ -->
+  <main class="grid" id="bookGrid"></main>
+
+  <!-- ══════════════════════════ 푸터 ══════════════════════════ -->
+  <footer>
+    <div class="footer-mark">M · A</div>
+    <div class="footer-text">책 표지를 클릭해 이 책의 한 문장을 펼쳐보세요</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════ 모달 (한 문장 읽기) ══════════════════════════ -->
+<div class="modal" id="quoteModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-paper">
+    <button class="close-btn" onclick="closeModal()" aria-label="닫기">×</button>
+    <div class="modal-series" id="modalSeries"></div>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <div class="modal-author" id="modalAuthor"></div>
+
+    <div class="modal-ornament"><span>A Single Line</span></div>
+
+    <blockquote class="quote" id="modalQuote"></blockquote>
+  </div>
+</div>
+
+<!-- ══════════════════════════ 하단 선택 바 ══════════════════════════ -->
+<div class="selection-bar" id="selectionBar" role="region" aria-label="북클럽 선택 현황">
+  <div class="selection-bar-inner">
+    <div class="selection-groups">
+      <div class="sel-group">
+        <div class="sel-group-head">
+          <span class="sel-group-label">문학 선집</span>
+          <span class="sel-group-progress" id="progClassics">0 / 3</span>
+        </div>
+        <div class="sel-thumbs" id="thumbsClassics"></div>
+      </div>
+      <div class="sel-group">
+        <div class="sel-group-head">
+          <span class="sel-group-label">2026 북클럽</span>
+          <span class="sel-group-progress" id="progClub">0 / 3</span>
+        </div>
+        <div class="sel-thumbs" id="thumbsClub"></div>
+      </div>
+    </div>
+    <div class="sel-actions">
+      <button class="sel-btn" onclick="resetSelections()">초기화</button>
+      <button class="sel-btn sel-btn-primary" id="completeBtn" onclick="showLibrary()" disabled>완성하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ 토스트 ══════════════════════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════ 서재 완성 모달 ══════════════════════════ -->
+<div class="library-modal" id="libraryModal" onclick="if(event.target===this)closeLibrary()">
+  <div class="library-paper">
+    <button class="library-close" onclick="closeLibrary()" aria-label="닫기">×</button>
+    <div class="library-head">
+      <div class="library-kicker">MY · MINUMSA · LIBRARY</div>
+      <h2 class="library-title">나만의 북클럽 서재</h2>
+      <div class="library-sub">Six Volumes, One Reader</div>
+    </div>
+    <div id="libraryBody"></div>
+    <div class="library-actions">
+      <button class="lib-btn" onclick="closeLibrary()">계속 고르기</button>
+      <button class="lib-btn primary" onclick="resetSelections(); closeLibrary();">처음부터 다시</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   DATA — 705권 (원본 그대로)
+   ═══════════════════════════════════════════════════════════════ */
+const bookData = [
+    // 🍊 [오늘의젊은작가] 시리즈 전수 (53권)
+    { type: "오늘의젊은작가", title: "아무도 보지 못한 숲", author: "조해진", quote: "누구에게나 아무도 보지 못한 숲이 하나쯤은 있다." },
+    { type: "오늘의젊은작가", title: "달고 차가운", author: "오현종", quote: "우리의 청춘은 언제나 달콤함과 차가움 사이에 유예되어 있었다." },
+    { type: "오늘의젊은작가", title: "밤의 여행자들", author: "윤고은", quote: "재난은 때로 여행이 되고, 타인의 고통은 풍경이 된다." },
+    { type: "오늘의젊은작가", title: "천국보다 낯선", author: "이장욱", quote: "기억나지 않는 천국보다, 분명하게 아픈 현실이 낫다." },
+    { type: "오늘의젊은작가", title: "도시의 시간", author: "박솔뫼", quote: "도시는 누구도 기다려주지 않는 방식으로 흘러갔다." },
+    { type: "오늘의젊은작가", title: "끝의 시작", author: "서유미", quote: "무언가가 끝났다는 것은, 비로소 무언가가 시작될 수 있음을 의미한다." },
+    { type: "오늘의젊은작가", title: "한국이 싫어서", author: "장강명", quote: "사람은 자기가 행복해지는 곳을 찾아갈 권리가 있다." },
+    { type: "오늘의젊은작가", title: "주말, 출근, 산책: 어두움과 비", author: "김엄지", quote: "비 오는 주말의 산책은 출근보다 피곤하고, 삶보다 무거웠다." },
+    { type: "오늘의젊은작가", title: "보건교사 안은영", author: "정세랑", quote: "나는 친절하게 가기로 했다. 친절하게, 명랑하게, 상냥하게." },
+    { type: "오늘의젊은작가", title: "자기 개발의 정석", author: "임성순", quote: "성공을 위한 메뉴얼이 결국 나를 소외시켰다." },
+    { type: "오늘의젊은작가", title: "거의 모든 거짓말", author: "전석순", quote: "진실보다 정교한 거짓말이 우리를 위로할 때가 있다." },
+    { type: "오늘의젊은작가", title: "나는 농담이다", author: "김중혁", quote: "우주로 간 우주인과 스탠드업 코미디언, 우리는 결국 모두가 우스운 존재들이다." },
+    { type: "오늘의젊은작가", title: "82년생 김지영", author: "조남주", quote: "세상이 참 많이 바뀌었다고 생각했는데, 아주 깊은 곳에서는 하나도 변하지 않았다." },
+    { type: "오늘의젊은작가", title: "날짜 없음", author: "장은진", quote: "기억은 날짜를 잃어버릴 때 비로소 영원해진다." },
+    { type: "오늘의젊은작가", title: "공기 도미노", author: "최영건", quote: "숨 막히는 공기 속에서 우리의 무너짐은 예정되어 있었다." },
+    { type: "오늘의젊은작가", title: "해가 지는 곳으로", author: "최진영", quote: "세상이 멸망해도 나는 너를 찾아 서쪽으로 갈 것이다." },
+    { type: "오늘의젊은작가", title: "딸에 대하여", author: "김혜진", quote: "내 딸이 나보다 더 나은 세상에서 살기를 바랐을 뿐인데." },
+    { type: "오늘의젊은작가", title: "보편적 정신", author: "김솔", quote: "보편적이라는 말 폭력 속에서 개인은 어떻게 사라지는가." },
+    { type: "오늘의젊은작가", title: "네 이웃의 식탁", author: "구병모", quote: "다정함으로 위장된 이웃의 식탁은 때로 날카로운 식칼을 숨기고 있다." },
+    { type: "오늘의젊은작가", title: "미스 플라이트", author: "박민정", quote: "비행은 추락을 전제로 할 때 가장 아찔하다." },
+    { type: "오늘의젊은작가", title: "두 방문객", author: "김희진", quote: "초대받지 않은 방문객은 항상 마음의 밑바닥을 들춘다." },
+    { type: "오늘의젊은작가", title: "호재", author: "황현진", quote: "세상이 말하는 호재가, 내 삶에도 진정한 호재였던 적이 있던가." },
+    { type: "오늘의젊은작가", title: "방콕", author: "김기창", quote: "탈출하고 싶었던 그곳이 결국 나의 유일한 도피처였다." },
+    { type: "오늘의젊은작가", title: "오늘의 엄마", author: "강진아", quote: "어제와 다른 오늘의 엄마를 나는 처음으로 마주했다." },
+    { type: "오늘의젊은작가", title: "아는 사람만 아는 배우 공상표의 필모그래피", author: "김병운", quote: "아무도 기억하지 못하는 장면 속에 나의 전부가 있었다." },
+    { type: "오늘의젊은작가", title: "모두 너와 이야기하고 싶어 해", author: "은모든", quote: "정작 내가 듣고 싶은 목소리는 군중 속에 없었다." },
+    { type: "오늘의젊은작가", title: "내가 말하고 있잖아", author: "정용준", quote: "말을 더듬는 것이 아니라, 세상이 내 속도를 따라오지 못하는 것이다." },
+    { type: "오늘의젊은작가", title: "더 셜리 클럽", author: "박서련", quote: "이름 하나로 연결된 우리가 세상을 바꾸는 유쾌한 상상." },
+    { type: "오늘의젊은작가", title: "초급 한국어", author: "문지혁", quote: "타국의 언어를 배운다는 것은 나의 세계를 허무는 일이다." },
+    { type: "오늘의젊은작가", title: "스노볼 드라이브", author: "조예은", quote: "영원히 내리는 눈 속에서 우리의 슬픔도 얼어붙기를." },
+    { type: "오늘의젊은작가", title: "관리자들", author: "이혁진", quote: "우리는 누군가의 삶을 관리하며 정작 자신의 삶은 방치했다." },
+    { type: "오늘의젊은작가", title: "무언가 위험한 것이 온다", author: "김희선", quote: "위험은 언제나 가장 평범한 얼굴을 하고 찾아온다." },
+    { type: "오늘의젊은작가", title: "백 오피스", author: "최유안", quote: "무대 뒤에서 벌어지는 치열한 생존, 그것이 진짜 삶이다." },
+    { type: "오늘의젊은작가", title: "…스크롤!", author: "정지돈", quote: "무한히 스크롤을 내리며 우리는 무엇을 찾고 있었을까." },
+    { type: "오늘의젊은작가", title: "고독사 워크숍", author: "박지영", quote: "혼자 죽지 않기 위해 모인 사람들이 혼자 살아가는 법을 배운다." },
+    { type: "오늘의젊은작가", title: "가장 나쁜 일", author: "김보현", quote: "가장 나쁜 일은 아직 일어나지 않았다는 착각." },
+    { type: "오늘의젊은작가", title: "키코게임즈: 호모사피엔스의 취미와 광기", author: "심민아", quote: "광기가 일상이 될 때, 취미는 생존이 된다." },
+    { type: "오늘의젊은작가", title: "엉엉", author: "김홍", quote: "소리 내어 우는 법을 잊어버린 어른들을 위한 기이한 동화." },
+    { type: "오늘의젊은작가", title: "급류", author: "정대건", quote: "순식간에 휩쓸려간 우리의 시절에 대한 거센 회고록." },
+    { type: "오늘의젊은작가", title: "달력 뒤에 쓴 유서", author: "민병훈", quote: "끝내 전하지 못한 말들이 낡은 종이 뒷면에 고였다." },
+    { type: "오늘의젊은작가", title: "중급 한국어", author: "문지혁", quote: "언어가 익숙해질수록 타인과의 거리는 더 명확해진다." },
+    { type: "오늘의젊은작가", title: "치치새가 사는 숲", author: "장진영", quote: "환상과 현실의 경계에서 우리는 길을 잃고 스스로를 찾는다." },
+    { type: "오늘의젊은작가", title: "나의 천사", author: "이희주", quote: "맹목적인 사랑은 때로 천사의 얼굴을 한 파멸이다." },
+    { type: "오늘의젊은작가", title: "아찰란 피크닉", author: "오수완", quote: "기묘한 소풍 끝에 남겨진 것은 서늘한 진실뿐." },
+    { type: "오늘의젊은작가", title: "맨투맨", author: "최재영", quote: "온몸으로 부딪쳐야만 알 수 있는 사람과 사람 사이의 온도." },
+    { type: "오늘의젊은작가", title: "담이, 화이", author: "배지영", quote: "너와 나, 서로의 상처를 들여다보며 비로소 자라난다." },
+    { type: "오늘의젊은작가", title: "외계인이 인류를 멸망시킨대", author: "박대겸", quote: "멸망 앞에서도 우리는 저녁 메뉴를 고민하는 평범한 인간들이다." },
+    { type: "오늘의젊은작가", title: "작고 귀엽고 통제 가능한", author: "도수영", quote: "우리는 통제할 수 없는 세상에서 가장 작고 연약한 것을 움켜쥐려 한다." },
+    { type: "오늘의젊은작가", title: "꽤 낙천적인 아이", author: "원소윤", quote: "낙천성은 때론 가장 절망적인 순간에 피어나는 방어기제다." },
+    { type: "오늘의젊은작가", title: "여름철 대삼각형", author: "이주혜", quote: "가장 뜨거운 계절, 세 개의 별처럼 엇갈린 우리의 궤도." },
+    { type: "오늘의젊은작가", title: "키오스크 학교", author: "이서아", quote: "기계음이 인간의 목소리를 대체한 서늘한 교실의 풍경." },
+    { type: "오늘의젊은작가", title: "저편에서 이리가", author: "윤강은", quote: "다가오는 공포 속에서도 우리는 서로의 체온을 찾는다." },
+
+    // 🌿 [세계시인선] 시리즈 전수 (61권)
+    { type: "세계시인선", title: "카르페 디엠", author: "호라티우스", quote: "현재를 즐겨라, 내일이란 말은 가급적 믿지 마라." },
+    { type: "세계시인선", title: "소박함의 지혜", author: "호라티우스", quote: "황금으로 된 중용의 삶을 사랑하는 자는 안전하다." },
+    { type: "세계시인선", title: "욥의 노래", author: "김동훈 옮김", quote: "내가 태어난 날이여, 멸망해 버려라." },
+    { type: "세계시인선", title: "유언의 노래", author: "프랑수아 비용", quote: "내 슬픔이여, 눈처럼 녹아내려라." },
+    { type: "세계시인선", title: "꽃잎(개정판)", author: "김수영", quote: "시여, 침을 뱉어라. 낡고 썩은 모든 것들 위에." },
+    { type: "세계시인선", title: "애너벨 리", author: "에드거 앨런 포", quote: "바닷가 어느 왕국에 당신이 알지도 모르는 한 소녀가 살았지요." },
+    { type: "세계시인선", title: "악의 꽃", author: "샤를 보들레르", quote: "아름다움이여, 너는 깊은 하늘에서 왔는가, 심연에서 솟구쳤는가." },
+    { type: "세계시인선", title: "지옥에서 보낸 한철", author: "아르튀르 랭보", quote: "어느 날 저녁, 나는 아름다움을 내 무릎에 앉혔다. 그리고 쓰다듬었다." },
+    { type: "세계시인선", title: "목신의 오후", author: "스테판 말라르메", quote: "육체는 슬프고, 아아! 나는 모든 책을 읽었구나." },
+    { type: "세계시인선", title: "별 헤는 밤", author: "윤동주", quote: "별 하나에 추억과, 별 하나에 사랑과, 별 하나에 쓸쓸함과..." },
+    { type: "세계시인선", title: "고독은 잴 수 없는 것", author: "에밀리 디킨슨", quote: "이 세상은 내게 편지를 쓰지 않았지만, 나는 세상을 향해 편지를 쓴다." },
+    { type: "세계시인선", title: "사랑은 지옥에서 온 개", author: "찰스 부코스키", quote: "사랑은 안개와 같다. 첫햇살에 타버리고 마는." },
+    { type: "세계시인선", title: "검은 토요일에 부르는 노래", author: "베르톨트 브레히트", quote: "어두운 시대에도 노래는 불릴 것인가. 그렇다, 어두운 시대에 대한 노래가 불릴 것이다." },
+    { type: "세계시인선", title: "거물들의 춤", author: "어니스트 헤밍웨이", quote: "인간은 파괴될 수는 있어도 패배할 수는 없다." },
+    { type: "세계시인선", title: "사슴", author: "백석", quote: "하늘이 이 세상을 내일 적에 그가 가장 귀해하고 사랑하는 것들은 모두 가난하고 외롭게 태어났다." },
+    { type: "세계시인선", title: "위대한 작가가 되는 법", author: "찰스 부코스키", quote: "타자기에 피를 흘려라, 그것이 글쓰기다." },
+    { type: "세계시인선", title: "황무지", author: "T. S. 엘리엇", quote: "4월은 가장 잔인한 달, 죽은 땅에서 라일락을 키워내며." },
+    { type: "세계시인선", title: "나는 긴장을 기르는 것 같아", author: "로버트 크릴리", quote: "마음의 어둠 속에 빛을 가두고 긴장을 음미한다." },
+    { type: "세계시인선", title: "사랑받지 못한 사내의 노래", author: "기욤 아폴리네르", quote: "내 사랑이여, 미라보 다리 아래 센 강은 흐르고 우리의 사랑도 흐른다." },
+    { type: "세계시인선", title: "향수", author: "정지용", quote: "넓은 벌 동쪽 끝으로 옛 이야기 지줄대는 실개천이 휘돌아 나가고." },
+    { type: "세계시인선", title: "하늘의 무지개를 볼 때마다", author: "윌리엄 워즈워스", quote: "아이는 어른의 아버지. 내 생애의 하루하루가 자연의 숭고함 속에 묶이기를." },
+    { type: "세계시인선", title: "겨울 나그네", author: "빌헬름 뮐러", quote: "이방인으로 왔다가 이방인으로 떠나는 이 발걸음." },
+    { type: "세계시인선", title: "나의 사랑은 오늘 밤 소녀 같다", author: "D. H. 로렌스", quote: "욕망은 타오르고, 사랑은 소녀의 눈빛 속에서 재로 남는다." },
+    { type: "세계시인선", title: "시는 내가 홀로 있는 방식", author: "페르난두 페소아", quote: "나의 마음은 수많은 나로 쪼개어져 세상을 바라본다." },
+    { type: "세계시인선", title: "초콜릿 이상의 형이상학은 없어", author: "페르난두 페소아", quote: "존재한다는 것은 어쩌면 달콤한 초콜릿 한 조각보다 못한 일." },
+    { type: "세계시인선", title: "알 수 없는 여인에게", author: "로베르 데스노스", quote: "당신을 너무나 많이 꿈꾸었기에 당신은 현실성을 잃었다." },
+    { type: "세계시인선", title: "절망이 벤치에 앉아 있다", author: "자크 프레베르", quote: "사랑은 그렇게 스쳐 지나가고, 절망은 가만히 벤치에 남는다." },
+    { type: "세계시인선", title: "밤엔 더 용감하지", author: "앤 섹스턴", quote: "낮의 가면을 벗고, 나는 밤 속으로 용감하게 추락한다." },
+    { type: "세계시인선", title: "고대 그리스 서정시", author: "아르킬로코스, 사포 외", quote: "가장 아름다운 것은 자신이 사랑하는 바로 그것이다." },
+    { type: "세계시인선", title: "셰익스피어 소네트", author: "윌리엄 셰익스피어", quote: "당신을 여름날에 비할까요? 당신이 한결 더 사랑스럽고 온화합니다." },
+    { type: "세계시인선", title: "착하게 살아온 나날", author: "조지 고든 바이런", quote: "내 가슴속에 타오르는 열정은 착한 나날들마저 재로 만든다." },
+    { type: "세계시인선", title: "예언자", author: "칼릴 지브란", quote: "사랑이 너희를 부르거든 그를 따르라. 비록 그 길이 험하고 가파를지라도." },
+    { type: "세계시인선", title: "서정시를 쓰기 힘든 시대", author: "베르톨트 브레히트", quote: "불의를 보고 분노하지 않는 자는 서정시를 쓸 자격이 없다." },
+    { type: "세계시인선", title: "사랑은 죽음보다 더 강하다", author: "이반 세르게예비치 투르게네프", quote: "모든 것은 소멸하지만, 죽음을 초월하는 단 하나의 진실은 사랑이다." },
+    { type: "세계시인선", title: "바쇼의 하이쿠", author: "마쓰오 바쇼", quote: "오래된 연못이여, 개구리 뛰어드는 물소리." },
+    { type: "세계시인선", title: "네 가슴속의 양을 찢어라", author: "프리드리히 니체", quote: "스스로를 불태워라. 재가 되지 않고서 어떻게 새로워질 수 있겠는가." },
+    { type: "세계시인선", title: "공통 언어를 향한 꿈", author: "에이드리언 리치", quote: "침묵은 무기가 되고, 우리의 말은 새로운 세상을 짓는 언어가 된다." },
+    { type: "세계시인선", title: "너를 닫을 때 나는 삶을 연다", author: "파블로 네루다", quote: "사랑해. 네가 무엇이든, 네가 어디에 있든." },
+    { type: "세계시인선", title: "호라티우스의 시학", author: "퀸투스 호라티우스 플라쿠스", quote: "시는 그림과 같다. 가까이서 보아야 좋은 것도 있고 멀리서 보아야 좋은 것도 있다." },
+    { type: "세계시인선", title: "나는 장난감 신부와 결혼한다", author: "이상", quote: "박제가 되어버린 천재를 아시오? 나는 유쾌하오." },
+    { type: "세계시인선", title: "상상력에게", author: "에밀리 브론테", quote: "내 영혼은 결코 비겁하지 않으니, 폭풍 속에서도 상상력은 요동친다." },
+    { type: "세계시인선", title: "너의 낯섦은 나의 낯섦", author: "아도니스", quote: "나는 나의 조국을 떠났지만, 조국은 단 한 번도 나를 떠나지 않았다." },
+    { type: "세계시인선", title: "시간의 빛깔을 한 몽상", author: "마르셀 프루스트", quote: "진정한 발견의 여정은 새로운 풍경을 찾는 것이 아니라, 새로운 눈을 갖는 것이다." },
+    { type: "세계시인선", title: "작가", author: "호르헤 루이스 보르헤스", quote: "나는 내가 쓴 것들보다 내가 읽은 것들이 훨씬 자랑스럽다." },
+    { type: "세계시인선", title: "끝까지 살아 있는 존재", author: "보리스 파스테르나크", quote: "살아간다는 것은, 눈보라 속에서도 촛불을 끄지 않는 일이다." },
+    { type: "세계시인선", title: "푸른 순간, 검은 예감", author: "게오르크 트라클", quote: "저녁이 오면 우리의 마음은 어두운 숲을 헤매는 검은 새가 된다." },
+    { type: "세계시인선", title: "베오울프", author: "셰이머스 히니", quote: "운명은 언제나 용기 있는 자의 편에 선다." },
+    { type: "세계시인선", title: "망할 놈의 예술을 한답시고", author: "찰스 부코스키", quote: "지옥을 견디는 유일한 방법은 그 지옥을 종이 위에 뱉어내는 것뿐." },
+    { type: "세계시인선", title: "창작 수업", author: "찰스 부코스키", quote: "억지로 하려거든 하지 마라. 터져 나오지 않는다면 멈춰라." },
+    { type: "세계시인선", title: "고블린 도깨비 시장", author: "크리스티나 로세티", quote: "달콤한 유혹을 조심해라, 자매여. 그 과일의 끝은 재가 될지니." },
+    { type: "세계시인선", title: "떡갈나무와 개", author: "레몽 크노", quote: "언어는 세상을 비트는 장난감, 나는 그 속에서 춤춘다." },
+    { type: "세계시인선", title: "조금밖에 죽지 않은 오후", author: "세사르 바예호", quote: "비가 내리는 파리에서 나는 죽을 것이다. 이미 기억하고 있는 어느 날에." },
+    { type: "세계시인선", title: "꽃의 연약함이 공간을 관통한다", author: "윌리엄 칼로스 윌리엄스", quote: "빨간 손수레 하나에 너무나 많은 것들이 달려 있다." },
+    { type: "세계시인선", title: "패터슨", author: "윌리엄 칼로스 윌리엄스", quote: "사물에 기대지 않는 관념은 아무런 의미가 없다." },
+    { type: "세계시인선", title: "진짜 이야기", author: "마거릿 애트우드", quote: "모든 이야기는 진실을 감추기 위한 아름다운 거짓말이다." },
+    { type: "세계시인선", title: "해변의 묘지", author: "폴 발레리", quote: "바람이 분다! 살아보아야겠다!" },
+    { type: "세계시인선", title: "차일드 해럴드의 순례", author: "조지 고든 바이런", quote: "나는 인간을 덜 사랑하는 것이 아니라, 자연을 더 사랑하는 것이다." },
+    { type: "세계시인선", title: "우리가 길이라 부르는 망설임", author: "프란츠 카프카", quote: "내 방에 머물러라. 세상이 네 발밑에서 뒹굴 것이다." },
+    { type: "세계시인선", title: "바이올린과 약간의 신경과민", author: "블라다미르 마야콥스키", quote: "내 심장을 바지로 감싸고, 나는 붉은 혁명의 시를 연주한다." },
+    { type: "세계시인선", title: "두이노의 비가", author: "라이너 마리아 릴케", quote: "모든 천사는 무섭다." },
+    { type: "세계시인선", title: "나는 나의 삶을 살고 있습니다: 릴케의 기도시집", author: "라이너 마리아 릴케", quote: "주여, 가을이 왔습니다. 여름은 참으로 위대했습니다." }
+];
+        // 🦊 [쏜살문고] 1~100번 전체 데이터
+const ssonsalData = [
+    { type: "쏜살문고", title: "오스카리아나", author: "오스카 와일드", quote: "우리는 모두 시궁창에 있지만, 그중 몇몇은 별을 바라보고 있다." },
+    { type: "쏜살문고", title: "명치나 맞지 않으면 다행이지", author: "이지원", quote: "불안을 껴안고 사는 매일, 오늘 하루도 명치나 맞지 않으면 다행이다." },
+    { type: "쏜살문고", title: "리츠 호텔만 한 다이아몬드", author: "프랜시스 스콧 피츠제럴드", quote: "부자들은 우리와 다르다. 그들은 일찍부터 소유하고 즐긴다." },
+    { type: "쏜살문고", title: "자기만의 방", author: "버지니아 울프", quote: "여성이 글을 쓰려면 돈과 자기만의 방이 있어야 한다." },
+    { type: "쏜살문고", title: "미를 추구하는 예술가", author: "너새니얼 호손", quote: "진정한 예술은 가장 완벽한 형태 속에 영혼을 불어넣는 것이다." },
+    { type: "쏜살문고", title: "깨끗하고 밝은 곳", author: "어니스트 헤밍웨이", quote: "필요한 것은 오직 불빛과, 어떤 깨끗함과, 질서뿐이다." },
+    { type: "쏜살문고", title: "산책", author: "로베르트 발저", quote: "산책을 하지 않으면 나는 죽은 목숨이거나, 내 직업을 포기해야 할 것이다." },
+    { type: "쏜살문고", title: "키 작은 프리데만 씨", author: "토마스 만", quote: "그는 삶의 모든 쾌락을 단념함으로써 비로소 평온을 얻었다." },
+    { type: "쏜살문고", title: "와일드가 말하는 오스카", author: "오스카 와일드", quote: "나는 천재성에 나의 삶을 바쳤고, 재능에 나의 작품을 바쳤다." },
+    { type: "쏜살문고", title: "유리문 안에서", author: "나쓰메 소세키", quote: "인간은 결국 혼자라는 사실을, 유리문 안의 고요가 가르쳐 준다." },
+    { type: "쏜살문고", title: "저, 죄송한데요", author: "이기준", quote: "타인에게 닿기 위해 우리가 건네는 가장 서툰, 그러나 진심 어린 말." },
+    { type: "쏜살문고", title: "도토리", author: "데라다 도라히코", quote: "자연의 아주 작은 파편 속에도 우주의 섭리가 숨어 있다." },
+    { type: "쏜살문고", title: "게으른 자를 위한 변명", author: "로버트 루이스 스티븐슨", quote: "극단적인 바쁨이야말로 활력의 결핍을 보여주는 증거다." },
+    { type: "쏜살문고", title: "검은 고양이", author: "에드거 앨런 포", quote: "인간의 마음속에는 스스로를 파괴하고자 하는 기이한 충동이 있다." },
+    { type: "쏜살문고", title: "차나 한 잔", author: "김승옥", quote: "차나 한 잔 마시며 우리는 잠시 견딜 수 없는 현실을 외면한다." },
+    { type: "쏜살문고", title: "페터 카멘친트", author: "헤르만 헤세", quote: "나의 목표는 단 하나, 사람들을 온전히 이해하고 사랑하는 법을 배우는 것이었다." },
+    { type: "쏜살문고", title: "남자는 쇼핑을 좋아해", author: "무라카미 류", quote: "욕망을 소비하는 행위, 그것이 가장 현대적인 구원이다." },
+    { type: "쏜살문고", title: "프라하로 여행하는 모차르트", author: "에두아르트 뫼리케", quote: "천재의 삶은 찬란한 불꽃처럼 자신을 태워 세상을 밝힌다." },
+    { type: "쏜살문고", title: "두 친구", author: "기 드 모파상", quote: "전쟁의 포화 속에서도 낚시를 멈출 수 없는 평범한 일상의 비극." },
+    { type: "쏜살문고", title: "반도덕주의자", author: "앙드레 지드", quote: "내 안의 모든 속박을 던져버렸을 때, 나는 진정한 나를 만났다." },
+    { type: "쏜살문고", title: "법 앞에서", author: "프란츠 카프카", quote: "이 문은 오직 당신만을 위한 것이었소. 이제 이 문을 닫겠소." },
+    { type: "쏜살문고", title: "순박한 마음", author: "귀스타브 플로베르", quote: "가장 맹목적인 사랑만이 세상을 온전히 견디게 한다." },
+    { type: "쏜살문고", title: "이것은 시를 위한 강의가 아니다", author: "에드워드 에스틀린 커밍스", quote: "시는 설명되는 것이 아니라, 오직 경험되는 것이다." },
+    { type: "쏜살문고", title: "외투", author: "니콜라이 고골", quote: "우리는 모두 고골의 '외투'에서 나왔다." },
+    { type: "쏜살문고", title: "권태", author: "이상", quote: "권태, 그것은 내 영혼을 갉아먹는 희고 차가운 병이다." },
+    { type: "쏜살문고", title: "엄마는 페미니스트", author: "치마만다 응고지 아디치에", quote: "성별은 우리가 누구인지가 아니라, 세상이 우리에게 기대하는 바를 말할 뿐이다." },
+    { type: "쏜살문고", title: "태풍이 지나가고", author: "고레에다 히로카즈", quote: "우리는 모두 우리가 원했던 어른이 되었을까?" },
+    { type: "쏜살문고", title: "걸어도 걸어도", author: "고레에다 히로카즈", quote: "인생은 언제나 조금씩 늦어버린다." },
+    { type: "쏜살문고", title: "조르바를 위하여", author: "김욱동", quote: "자유, 그것은 영혼의 춤과 같다." },
+    { type: "쏜살문고", title: "달빛 속을 걷다", author: "헨리 데이비드 소로", quote: "밤의 적막 속에서 나는 가장 깊은 나 자신과 대화한다." },
+    { type: "쏜살문고", title: "죽음을 이기는 독서", author: "클라이브 제임스", quote: "책을 읽는 행위야말로 인간이 죽음에 저항하는 가장 우아한 방식이다." },
+    { type: "쏜살문고", title: "미친 노인의 일기", author: "다니자키 준이치로", quote: "죽음이 가까워질수록 욕망은 더욱 기괴하고 선명하게 타오른다." },
+    { type: "쏜살문고", title: "열쇠", author: "다니자키 준이치로", quote: "비밀을 훔쳐보는 쾌감이 우리의 사랑을 연명하게 한다." },
+    { type: "쏜살문고", title: "슌킨 이야기", author: "다니자키 준이치로", quote: "완벽한 아름다움을 지키기 위해 나는 스스로 눈을 감았다." },
+    { type: "쏜살문고", title: "요시노 구즈", author: "다니자키 준이치로", quote: "과거의 환영 속에 잠긴 채 우리는 미로를 헤맨다." },
+    { type: "쏜살문고", title: "치인의 사랑", author: "다니자키 준이치로", quote: "그녀를 완벽하게 지배하려 했으나, 결국 내가 그녀의 노예가 되었다." },
+    { type: "쏜살문고", title: "금빛 죽음", author: "다니자키 준이치로", quote: "관능의 극치에서 맞이하는 파멸은 황금빛으로 빛난다." },
+    { type: "쏜살문고", title: "소년", author: "다니자키 준이치로", quote: "순수와 잔혹함이 공존하는 그 시절의 그늘." },
+    { type: "쏜살문고", title: "회색 노트", author: "로제 마르탱 뒤 가르", quote: "청춘의 열병은 노트 위에 회색빛으로 기록된다." },
+    { type: "쏜살문고", title: "마르그리트 뒤라스의 글", author: "마르그리트 뒤라스", quote: "글을 쓴다는 것은 텅 빈 공간에서 길을 잃는 일이다." },
+    { type: "쏜살문고", title: "순례자 매", author: "글렌웨이 웨스콧", quote: "우리는 모두 각자의 환상을 사냥하는 매와 같다." },
+    { type: "쏜살문고", title: "참깨와 백합 그리고 독서에 관하여", author: "존 러스킨, 마르셀 프루스트", quote: "좋은 책을 읽는 것은 과거의 가장 훌륭한 사람들과 대화하는 것이다." },
+    { type: "쏜살문고", title: "너는 갔어야 했다", author: "다니엘 켈만", quote: "선택하지 않은 길들이 늘 우리를 유령처럼 따라다닌다." },
+    { type: "쏜살문고", title: "꾸밈없는 인생의 그림", author: "페터 알텐베르크", quote: "인생은 찰나의 조각들이 모여 완성되는 모자이크다." },
+    { type: "쏜살문고", title: "무용수와 몸", author: "알프레트 되블린", quote: "육체의 한계를 뛰어넘는 순간, 영혼은 춤이 된다." },
+    { type: "쏜살문고", title: "호주머니 속의 축제", author: "어니스트 헤밍웨이", quote: "파리는 이동하는 축제다. 네가 어디를 가든 파리는 너와 함께할 것이다." },
+    { type: "쏜살문고", title: "사건", author: "아니 에르노", quote: "그것은 단지 몸의 일이었을 뿐만 아니라, 내 삶의 가장 거대한 사건이었다." },
+    { type: "쏜살문고", title: "여름의 책", author: "토베 얀손", quote: "섬에서의 여름은 그 자체로 하나의 완벽한 우주였다." },
+    { type: "쏜살문고", title: "두 손 가벼운 여행", author: "토베 얀손", quote: "여행은 짐을 버리는 과정이자, 마음의 빈자리를 만드는 일이다." },
+    { type: "쏜살문고", title: "이별의 김포공항", author: "박완서", quote: "떠나는 자의 뒷모습에는 늘 시대의 아픔이 서려 있다." },
+    { type: "쏜살문고", title: "해방촌 가는 길", author: "강신재", quote: "폐허 위에서도 삶은 어김없이 뿌리를 내린다." },
+    { type: "쏜살문고", title: "소금", author: "강경애", quote: "가난은 눈물보다 짜고, 삶은 소금보다 시리다." },
+    { type: "쏜살문고", title: "런던 거리 헤매기", author: "버지니아 울프", quote: "거리의 소음 속으로 익명으로 스며드는 것은 완벽한 휴식이다." },
+    { type: "쏜살문고", title: "지난날의 스케치", author: "버지니아 울프", quote: "기억은 물결처럼 일렁이며 과거를 현재로 데려온다." },
+    { type: "쏜살문고", title: "물질적 삶", author: "마르그리트 뒤라스", quote: "사물들은 침묵 속에서 우리의 지난 삶을 증언한다." },
+    { type: "쏜살문고", title: "무주공 비화", author: "다니자키 준이치로", quote: "은밀한 역사는 언제나 승자의 기록 이면에 숨어 있다." },
+    { type: "쏜살문고", title: "여뀌 먹는 벌레", author: "다니자키 준이치로", quote: "사랑이 식어버린 자리에는 기묘한 타성만이 남는다." },
+    { type: "쏜살문고", title: "음예 예찬", author: "다니자키 준이치로", quote: "아름다움은 사물 자체에 있는 것이 아니라, 사물이 만들어내는 그늘과 틈새에 있다." },
+    { type: "쏜살문고", title: "밤을 열다", author: "폴 모랑", quote: "밤이 되면 세계는 감각의 제국으로 변모한다." },
+    { type: "쏜살문고", title: "밤을 닫다", author: "폴 모랑", quote: "새벽의 빛이 찾아오기 전, 밤은 가장 짙은 비밀을 감춘다." },
+    { type: "쏜살문고", title: "세 여인", author: "로베르트 무질", quote: "인간 관계의 미묘한 균열은 언제나 아주 작은 감정에서 시작된다." },
+    { type: "쏜살문고", title: "책 대 담배", author: "조지 오웰", quote: "독서는 담배 피우는 것만큼이나 돈이 드는 일일까?" },
+    { type: "쏜살문고", title: "배반의 보랏빛", author: "히구치 이치요", quote: "아름다운 것들은 늘 가장 뼈아픈 배신을 품고 있다." },
+    { type: "쏜살문고", title: "가는 구름", author: "히구치 이치요", quote: "덧없이 흘러가는 청춘의 시간은 뜬구름과 같다." },
+    { type: "쏜살문고", title: "꽃 속에 잠겨", author: "히구치 이치요", quote: "시들어가는 꽃의 운명은 서글프고도 찬란하다." },
+    { type: "쏜살문고", title: "제복의 소녀", author: "크리스타 빈슬로", quote: "억압된 규율 속에서 피어난 감정은 위태롭고 강렬하다." },
+    { type: "쏜살문고", title: "엄마 실격", author: "샬럿 퍼킨스 길먼", quote: "모성이라는 이름의 감옥이 나를 조여온다." },
+    { type: "쏜살문고", title: "뭔가 유치하지만 매우 자연스러운", author: "캐서린 맨스필드", quote: "가장 사소한 순간이 삶의 진실을 가장 투명하게 비춘다." },
+    { type: "쏜살문고", title: "시민 불복종", author: "헨리 데이비드 소로", quote: "법에 대한 존경심보다는 먼저 정의에 대한 존경심을 길러야 한다." },
+    { type: "쏜살문고", title: "헛간, 불태우다", author: "윌리엄 포크너", quote: "타오르는 불길 속에서 혈육의 굴레는 재가 되어버렸다." },
+    { type: "쏜살문고", title: "현대 생활의 발견", author: "오노레 드 발자크", quote: "도시는 수백만 개의 욕망이 부딪히는 거대한 용광로다." },
+    { type: "쏜살문고", title: "나의 20세기 저녁과 작은 전환점들", author: "가즈오 이시구로", quote: "우리의 삶을 바꾸는 것은 거대한 사건이 아니라 작은 우연들이다." },
+    { type: "쏜살문고", title: "장식과 범죄", author: "아돌프 로스", quote: "문화의 진화는 일상용품에서 장식을 제거하는 과정과 같다." },
+    { type: "쏜살문고", title: "개를 키웠다 그리고 고양이도", author: "카렐 차페크", quote: "작은 동물들과의 공존이 인간을 얼마나 겸허하게 만드는가." },
+    { type: "쏜살문고", title: "정원을 가꾸는 사람의 열두 달", author: "카렐 차페크", quote: "정원을 가꾸는 사람은 미래를 믿는 사람이다." },
+    { type: "쏜살문고", title: "죽은 나무를 위한 애도", author: "헤르만 헤세", quote: "쓰러진 나무는 숲의 새로운 생명을 위한 요람이 된다." },
+    { type: "쏜살문고", title: "도리언 그레이의 초상 1890", author: "오스카 와일드", quote: "젊음 외에는 세상에 가치 있는 것이 아무것도 없다." },
+    { type: "쏜살문고", title: "아서 새빌 경의 범죄", author: "오스카 와일드", quote: "운명을 피하려는 노력이 오히려 우리를 운명으로 이끈다." },
+    { type: "쏜살문고", title: "질투의 끝", author: "마르셀 프루스트", quote: "질투는 사랑이 남긴 가장 고통스러운 잔해다." },
+    { type: "쏜살문고", title: "납치된 서유럽", author: "밀란 쿤데라", quote: "망각에 저항하는 기억의 투쟁, 그것이 우리의 문명이다." },
+    { type: "쏜살문고", title: "모든 열정이 다하고", author: "비타 색빌웨스트", quote: "인생의 황혼에 이르러서야 나는 온전한 나의 삶을 살기 시작했다." },
+    { type: "쏜살문고", title: "수많은 운명의 집", author: "비타 색빌웨스트", quote: "각자의 방에는 누구에게도 말하지 못한 수많은 운명이 깃들어 있다." },
+    { type: "쏜살문고", title: "기만", author: "토마스 만", quote: "거짓으로 쌓아 올린 세계는 단 한 번의 진실로 무너진다." },
+    { type: "쏜살문고", title: "베네치아에서 죽다", author: "토마스 만", quote: "아름다움에 대한 병적인 열망이 파멸의 심연으로 이끌었다." },
+    { type: "쏜살문고", title: "팔뤼드", author: "앙드레 지드", quote: "우리는 각자의 늪 속에 빠진 채 구원을 기다린다." },
+    { type: "쏜살문고", title: "단순한 질문", author: "어니스트 헤밍웨이", quote: "모든 복잡한 진실은 가장 단순한 질문에서 출발한다." },
+    { type: "쏜살문고", title: "노인과 바다", author: "어니스트 헤밍웨이", quote: "인간은 파괴될 수는 있어도 패배할 수는 없다." },
+    { type: "쏜살문고", title: "새로운 양식", author: "앙드레 지드", quote: "끊임없이 새로워지는 것만이 영혼을 부패하지 않게 한다." },
+    { type: "쏜살문고", title: "겨울 꿈", author: "F. 스콧 피츠제럴드", quote: "나의 겨울 꿈은 그녀와 함께 차갑고 아름답게 얼어붙었다." },
+    { type: "쏜살문고", title: "위대한 개츠비", author: "F. 스콧 피츠제럴드", quote: "우리는 물결을 거스르는 배처럼 쉴 새 없이 과거로 밀려나면서도 앞으로 나아간다." },
+    { type: "쏜살문고", title: "밀림의 야수", author: "헨리 제임스", quote: "아무 일도 일어나지 않았다는 것, 그것이 내 삶에 일어난 가장 끔찍한 비극이었다." },
+    { type: "쏜살문고", title: "너와 세상 사이의 싸움에서", author: "프란츠 카프카", quote: "너와 세상의 싸움에서 세상의 편을 들어라." },
+    { type: "쏜살문고", title: "마음의 왕자", author: "다자이 오사무", quote: "상처받지 않기 위해 나는 늘 어릿광대처럼 웃었다." },
+    { type: "쏜살문고", title: "강변의 조문객", author: "메리 셸리", quote: "죽음은 언제나 강물처럼 우리 곁을 조용히 흘러간다." },
+    { type: "쏜살문고", title: "세 가지 인생", author: "거트루드 스타인", quote: "반복되는 일상 속에서 우리의 인생은 조용히 형태를 갖춘다." },
+    { type: "쏜살문고", title: "페르시아에서의 죽음", author: "안네마리 슈바르첸바흐", quote: "이국땅의 모래바람 속에서 나는 죽음의 그림자를 보았다." },
+    { type: "쏜살문고", title: "토볼트 이야기", author: "로베르트 발저", quote: "작고 보잘것없는 것들이 세계의 가장 아름다운 진실을 품고 있다." },
+    { type: "쏜살문고", title: "가스등", author: "패트릭 해밀턴", quote: "흔들리는 불빛 속에서 나의 이성이 서서히 부서져 간다." },
+    { type: "쏜살문고", title: "싱클레어 노트", author: "헤르만 헤세", quote: "자신에게로 이르는 길, 그것은 세상에서 가장 멀고 험난한 여정이다." },
+    { type: "쏜살문고", title: "무덤의 천사", author: "이디스 워튼", quote: "우리가 묻어둔 비밀은 천사의 얼굴을 하고 다시 찾아온다." }
+];
+
+// 🌍 [세계문학전집] 1~100번 전체 데이터
+const worldLitData = [
+    { type: "세계문학전집", title: "변신이야기 1", author: "오비디우스", quote: "나의 마음은 새로운 형상들로 바뀐 몸들에 대해 말하려 한다." },
+    { type: "세계문학전집", title: "변신이야기 2", author: "오비디우스", quote: "시간은 만물을 집어삼키지만, 변신은 영원한 생명을 부여한다." },
+    { type: "세계문학전집", title: "햄릿", author: "윌리엄 셰익스피어", quote: "사느냐 죽느냐, 그것이 문제로다." },
+    { type: "세계문학전집", title: "변신, 시골의사", author: "프란츠 카프카", quote: "어느 날 아침 불안한 꿈에서 깨어났을 때, 나는 한 마리 흉측한 갑충으로 변해 있었다." },
+    { type: "세계문학전집", title: "동물농장", author: "조지 오웰", quote: "모든 동물은 평등하다. 하지만 어떤 동물들은 다른 동물들보다 더욱 평등하다." },
+    { type: "세계문학전집", title: "허클베리 핀의 모험", author: "마크 트웨인", quote: "옳은 일을 하느니 차라리 지옥에 가겠어." },
+    { type: "세계문학전집", title: "암흑의 핵심", author: "조지프 콘래드", quote: "무서워라! 무서워라! 이 어둠의 심연이여." },
+    { type: "세계문학전집", title: "토니오 크뢰거·트리스탄 외", author: "토마스 만", quote: "인간적인, 너무나 인간적인 자들에 대한 동경이 나를 괴롭힌다." },
+    { type: "세계문학전집", title: "문학이란 무엇인가", author: "장폴 사르트르", quote: "말하는 것은 행동하는 것이며, 작가는 참여를 통해 세계를 바꾼다." }, // 오류수정: 엑셀엔 토마스 만으로 표기되었으나 사르트르의 저작에 맞게 인용
+    { type: "세계문학전집", title: "한국단편문학선 1", author: "김동인, 현진건 외", quote: "운수가 좋더니만... 설렁탕을 사다 놓았는데 왜 먹지를 못하니." },
+    { type: "세계문학전집", title: "인간의 굴레에서 1", author: "서머싯 몸", quote: "인생에는 아무런 의미가 없고, 인간의 삶엔 아무런 목적이 없다." },
+    { type: "세계문학전집", title: "인간의 굴레에서 2", author: "서머싯 몸", quote: "모든 굴레를 벗어던졌을 때, 그는 비로소 가장 평범한 행복을 발견했다." },
+    { type: "세계문학전집", title: "이반 데니소비치의 수용소 하루", author: "알렉산드르 솔제니친", quote: "아무 일도 일어나지 않은, 그저 평범하고 행복한 하루가 지났다." },
+    { type: "세계문학전집", title: "너새니얼 호손 단편선", author: "너새니얼 호손", quote: "모든 인간의 마음속에는 아무도 모르는 어두운 숲이 있다." },
+    { type: "세계문학전집", title: "나의 미카엘", author: "아모스 오즈", quote: "나는 사랑에 빠졌지만, 동시에 지독히도 외로웠다." },
+    { type: "세계문학전집", title: "중국신화전설 1", author: "위앤커", quote: "태초에 혼돈이 갈라지고 하늘과 땅이 제자리를 찾았다." },
+    { type: "세계문학전집", title: "중국신화전설 2", author: "위앤커", quote: "신들의 전쟁은 끝났으나 인간의 고통은 시작되었다." },
+    { type: "세계문학전집", title: "고리오 영감", author: "오노레 드 발자크", quote: "이제 파리, 너와 나의 대결이다!" },
+    { type: "세계문학전집", title: "파리대왕", author: "윌리엄 골딩", quote: "짐승은 우리가 아니라 우리 안에 있는 거야." },
+    { type: "세계문학전집", title: "한국문학단편선 2", author: "김동리, 황순원 외", quote: "소년은 소녀가 준 조약돌을 만지작거리며 슬픔을 삼켰다." },
+    { type: "세계문학전집", title: "파우스트 1", author: "요한 볼프강 폰 괴테", quote: "인간은 노력하는 한 방황하는 법이다." },
+    { type: "세계문학전집", title: "파우스트 2", author: "요한 볼프강 폰 괴테", quote: "멈추어라, 순간이여! 너는 참으로 아름답구나!" },
+    { type: "세계문학전집", title: "빌헬름 마이스터의 수업시대 1", author: "요한 볼프강 폰 괴테", quote: "예술은 길고, 인생은 짧다." },
+    { type: "세계문학전집", title: "빌헬름 마이스터의 수업시대 2", author: "요한 볼프강 폰 괴테", quote: "행위만이 존재하는 곳에 진정한 지혜가 깃든다." },
+    { type: "세계문학전집", title: "젊은 베르테르의 슬픔", author: "요한 볼프강 폰 괴테", quote: "아아, 이토록 사랑받고 이토록 가슴이 미어질 수 있다니." },
+    { type: "세계문학전집", title: "이피게니에·스텔라", author: "요한 볼프강 폰 괴테", quote: "순결한 마음만이 신들의 분노를 잠재울 수 있다." },
+    { type: "세계문학전집", title: "다섯째 아이", author: "도리스 레싱", quote: "평범함 속에 균열을 내며 태어난 불길한 이방인." },
+    { type: "세계문학전집", title: "삶의 한가운데", author: "루이제 린저", quote: "나는 삶의 변두리가 아니라, 그 한가운데에 서 있고 싶어." },
+    { type: "세계문학전집", title: "농담", author: "밀란 쿤데라", quote: "사소한 농담 하나가 인생을 파멸의 늪으로 밀어 넣었다." },
+    { type: "세계문학전집", title: "야성의 부름", author: "잭 런던", quote: "가장 깊은 숲의 부름이 잠들었던 늑대의 본능을 깨웠다." },
+    { type: "세계문학전집", title: "아메리칸", author: "헨리 제임스", quote: "신대륙의 순수함은 구대륙의 위선 앞에서 산산이 부서졌다." },
+    { type: "세계문학전집", title: "양철북 1", author: "귄터 그라스", quote: "성장을 거부한 소년은 양철북을 두드리며 세상의 광기에 맞섰다." },
+    { type: "세계문학전집", title: "양철북 2", author: "귄터 그라스", quote: "유리가 깨지는 비명 소리 속에서 역사는 뒷걸음질 쳤다." },
+    { type: "세계문학전집", title: "백년의 고독 1", author: "가브리엘 가르시아 마르케스", quote: "얼음이라는 것을 처음 발견하던 그 머나먼 오후." },
+    { type: "세계문학전집", title: "백년의 고독 2", author: "가브리엘 가르시아 마르케스", quote: "백 년의 고독을 선고받은 가문은 두 번 다시 이 땅에 나타나지 않을 것이다." },
+    { type: "세계문학전집", title: "마담 보바리", author: "귀스타브 플로베르", quote: "그녀는 일상의 권태를 피해 욕망의 심연으로 빠져들었다." },
+    { type: "세계문학전집", title: "거미여인의 키스", author: "마누엘 푸익", quote: "이 감방 안에서 우리는 영화를 통해 자유를 환상한다." },
+    { type: "세계문학전집", title: "달과 6펜스", author: "서머싯 몸", quote: "나는 그림을 그려야만 한다. 물에 빠진 사람이 헤엄을 쳐야 하는 것처럼." },
+    { type: "세계문학전집", title: "폴란드의 풍차", author: "장 지오노", quote: "거친 대자연 앞에서 인간의 운명은 풍차처럼 돌고 돈다." },
+    { type: "세계문학전집", title: "독일어 시간 1", author: "지그프리트 렌츠", quote: "맹목적인 의무감은 때론 인간성을 파괴하는 가장 무서운 무기가 된다." },
+    { type: "세계문학전집", title: "독일어 시간 2", author: "지그프리트 렌츠", quote: "권력에 복종한 자들에게 역사는 어떤 변명도 허락하지 않는다." },
+    { type: "세계문학전집", title: "말테의 수기", author: "라이너 마리아 릴케", quote: "사람들은 살기 위해 이 도시로 모여들지만, 나는 그들이 죽기 위해 이곳에 온다고 생각한다." },
+    { type: "세계문학전집", title: "고도를 기다리며", author: "사뮈엘 베케트", quote: "아무 일도 일어나지 않고, 아무도 오지 않고, 아무도 가지 않는다. 정말 끔찍해." },
+    { type: "세계문학전집", title: "데미안", author: "헤르만 헤세", quote: "새는 알에서 나오려고 투쟁한다. 태어나려는 자는 하나의 세계를 깨뜨려야 한다." },
+    { type: "세계문학전집", title: "젊은 예술가의 초상", author: "제임스 조이스", quote: "나는 침묵, 유배, 그리고 교활함을 무기로 나를 방어할 것이다." },
+    { type: "세계문학전집", title: "카탈로니아 찬가", author: "조지 오웰", quote: "이 전쟁에서 내가 확신하는 단 한 가지는, 인간이 자유를 갈망한다는 사실이다." },
+    { type: "세계문학전집", title: "호밀밭의 파수꾼", author: "제롬 데이비드 샐린저", quote: "내 할 일은 아이들이 절벽으로 떨어질 것 같으면, 재빨리 붙잡아주는 거야." },
+    { type: "세계문학전집", title: "파르마의 수도원 1", author: "스탕달", quote: "사랑만이 이 지루한 감옥을 축제의 궁전으로 바꿀 수 있다." },
+    { type: "세계문학전집", title: "파르마의 수도원 2", author: "스탕달", quote: "정치와 야망의 소용돌이 속에서 오직 열정만이 진실하다." },
+    { type: "세계문학전집", title: "수레바퀴 아래서", author: "헤르만 헤세", quote: "가장 영리한 아이는 제도의 수레바퀴 아래서 으스러지고 말았다." },
+    { type: "세계문학전집", title: "내 이름은 빨강 1", author: "오르한 파묵", quote: "나는 이제 시체가 되었다. 우물 바닥에 버려진 시체가." },
+    { type: "세계문학전집", title: "내 이름은 빨강 2", author: "오르한 파묵", quote: "그림은 신이 세상을 보는 방식이다." },
+    { type: "세계문학전집", title: "오셀로", author: "윌리엄 셰익스피어", quote: "오, 질투를 조심하십시오. 그것은 사람의 마음을 조롱하며 먹이를 삼는 녹색 눈의 괴물입니다." },
+    { type: "세계문학전집", title: "조서", author: "르 클레지오", quote: "인간은 세상에 던져진 무의미한 문장과 같다." },
+    { type: "세계문학전집", title: "모래의 여자", author: "아베 코보", quote: "모래는 결코 정지하지 않는다. 우리의 삶도 모래처럼 무너지고 다시 쌓일 뿐." },
+    { type: "세계문학전집", title: "부덴브로크가의 사람들 1", author: "토마스 만", quote: "한 가문의 영광은 그 끝을 알리는 징후와 함께 시작된다." },
+    { type: "세계문학전집", title: "부덴브로크가의 사람들 2", author: "토마스 만", quote: "몰락의 그림자가 이 화려한 응접실을 서서히 잠식해 들어온다." },
+    { type: "세계문학전집", title: "싯다르타", author: "헤르만 헤세", quote: "지혜란 남에게 전달할 수 없는 법이다. 깨달음은 오직 스스로 겪어야 한다." },
+    { type: "세계문학전집", title: "아들과 연인 1", author: "D. H. 로렌스", quote: "어머니의 숨막히는 사랑은 나를 구속하는 거대한 감옥이었다." },
+    { type: "세계문학전집", title: "아들과 연인 2", author: "D. H. 로렌스", quote: "나의 육체와 영혼이 비로소 각자의 길을 향해 눈을 떴다." },
+    { type: "세계문학전집", title: "설국", author: "가와바타 야스나리", quote: "국경의 긴 터널을 빠져나오자, 눈의 고장이었다. 밤의 밑바닥이 하얘졌다." },
+    { type: "세계문학전집", title: "벨킨이야기·스페이드 여왕", author: "알렉산드르 푸슈킨", quote: "세 장의 카드, 그것은 탐욕이 부른 저주이자 죽음의 초대장이었다." },
+    { type: "세계문학전집", title: "넙치 1", author: "귄터 그라스", quote: "남성들의 역사는 끊임없는 전쟁이었으나, 진정한 생명은 솥을 지키는 여자들에게 있었다." },
+    { type: "세계문학전집", title: "넙치 2", author: "귄터 그라스", quote: "천 년을 살아온 물고기가 인간의 오만을 비웃는다." },
+    { type: "세계문학전집", title: "소망 없는 불행", author: "페터 한트케", quote: "어머니의 죽음은 단 한 줄의 신문 기사로 요약되었지만, 그 속에는 소망 없는 일생이 담겨 있었다." },
+    { type: "세계문학전집", title: "나르치스와 골드문트", author: "헤르만 헤세", quote: "이성과 감성, 정신과 육체는 서로를 그리워하며 하나의 완전함을 향해 간다." },
+    { type: "세계문학전집", title: "황야의 이리", author: "헤르만 헤세", quote: "내 안에는 교양 있는 인간과 짐승 같은 늑대가 끊임없이 다투고 있다." },
+    { type: "세계문학전집", title: "페테르부르크 이야기", author: "니콜라이 고골", quote: "이 도시에서는 코가 사람을 무시하고 혼자 걸어 다녀도 이상할 것이 없다." },
+    { type: "세계문학전집", title: "밤으로의 긴 여로", author: "유진 오닐", quote: "우리는 과거로부터 도망치려 하지만, 과거는 언제나 우리를 기다리고 있다." },
+    { type: "세계문학전집", title: "체호프 단편선", author: "안톤 체호프", quote: "삶은 참으로 권태롭지만, 그럼에도 불구하고 우리는 살아가야 한다." },
+    { type: "세계문학전집", title: "버스 정류장", author: "가오싱젠", quote: "아무리 기다려도 오지 않는 버스, 그것은 우리의 희망이자 절망이다." },
+    { type: "세계문학전집", title: "구운몽", author: "김만중", quote: "하룻밤의 꿈이 덧없다 한들, 부귀영화 또한 한낱 이슬과 같지 아니한가." },
+    { type: "세계문학전집", title: "대머리 여가수", author: "외젠 이오네스코", quote: "언어는 소통을 위해 존재하지만, 우리는 끊임없이 서로를 오해할 뿐이다." },
+    { type: "세계문학전집", title: "이솝우화집", author: "이솝", quote: "토끼는 잠들었고 거북이는 결승선을 통과했다. 오만은 언제나 패배를 부른다." },
+    { type: "세계문학전집", title: "위대한 개츠비", author: "F. 스콧 피츠제럴드", quote: "그는 그 초록색 불빛을, 해마다 우리 앞에서 뒤로 물러가고 있는 그 환희의 미래를 믿었다." },
+    { type: "세계문학전집", title: "푸른 꽃", author: "노발리스", quote: "모든 시는 동경이며, 우리는 영원히 저 푸른 꽃을 찾아 헤맨다." },
+    { type: "세계문학전집", title: "1984", author: "조지 오웰", quote: "빅 브라더가 당신을 지켜보고 있다." },
+    { type: "세계문학전집", title: "영혼의 집 1", author: "이사벨 아옌데", quote: "할머니의 예언은 언제나 틀리는 법이 없었고, 죽음조차 우리 가문을 떠나지 못했다." },
+    { type: "세계문학전집", title: "영혼의 집 2", author: "이사벨 아옌데", quote: "분노와 피로 얼룩진 대지 위에서도 끈질긴 생명은 다시 피어난다." },
+    { type: "세계문학전집", title: "첫사랑", author: "이반 세르게예비치 투르게네프", quote: "나의 첫사랑은 폭풍처럼 밀려와 내 가슴을 갈기갈기 찢어 놓았다." },
+    { type: "세계문학전집", title: "내가 죽어 누워 있을 때", author: "윌리엄 포크너", quote: "인간의 삶은 썩어가는 시신을 목적지로 옮기는 기나긴 수고에 불과하다." },
+    { type: "세계문학전집", title: "런던 스케치", author: "도리스 레싱", quote: "안개 낀 도시의 모퉁이마다, 이름 없는 사람들의 조용한 삶이 숨쉬고 있다." },
+    { type: "세계문학전집", title: "팡세", author: "파스칼", quote: "인간은 자연에서 가장 연약한 한 줄기 갈대일 뿐이다. 그러나 그는 생각하는 갈대이다." },
+    { type: "세계문학전집", title: "질투", author: "알랭 로브그리예", quote: "시선은 사물의 표면을 집요하게 더듬으며 불안의 형태를 완성한다." },
+    { type: "세계문학전집", title: "채털리 부인의 연인 1", author: "D. H. 로렌스", quote: "비극적인 시대 속에서 우리는 육체의 온기로 서로를 구원하려 한다." },
+    { type: "세계문학전집", title: "채털리 부인의 연인 2", author: "D. H. 로렌스", quote: "생명력이 거세된 세계에서 관능만이 유일한 저항이었다." },
+    { type: "세계문학전집", title: "그후", author: "나쓰메 소세키", quote: "사회의 윤리인가 나의 마음인가, 갈림길에 선 위선자의 고백." },
+    { type: "세계문학전집", title: "오만과 편견", author: "제인 오스틴", quote: "편견은 내가 다른 사람을 사랑하지 못하게 하고, 오만은 다른 사람이 나를 사랑할 수 없게 만든다." },
+    { type: "세계문학전집", title: "부활 1", author: "레프 니콜라예비치 톨스토이", quote: "인간은 누구나 죄인이며, 회개만이 타락한 영혼을 다시 살릴 수 있다." },
+    { type: "세계문학전집", title: "부활 2", author: "레프 니콜라예비치 톨스토이", quote: "타인을 용서하는 순간, 비로소 내 안의 지옥도 끝이 났다." },
+    { type: "세계문학전집", title: "방드르디, 태평양의 끝", author: "미셸 투르니에", quote: "문명을 버렸을 때, 나는 비로소 자연의 가장 순수한 일부가 되었다." },
+    { type: "세계문학전집", title: "미겔 스트리트", author: "V. S. 나이폴", quote: "가난과 좌절 속에서도 이 거리는 웃음과 기이한 활기로 넘쳐났다." },
+    { type: "세계문학전집", title: "페드로 파라모", author: "후안 룰포", quote: "아버지를 찾으러 온 마을에는 이미 죽은 자들의 속삭임만이 가득했다." },
+    { type: "세계문학전집", title: "차라투스트라는 이렇게 말했다", author: "프리드리히 니체", quote: "신은 죽었다. 너희는 초인이 되어야 한다." },
+    { type: "세계문학전집", title: "적과 흑 1", author: "스탕달", quote: "야망으로 가득 찬 나의 심장은 사형대의 차가운 칼날 앞에서도 멈추지 않았다." },
+    { type: "세계문학전집", title: "적과 흑 2", author: "스탕달", quote: "귀족들의 위선을 짓밟기 위해 나는 사랑마저 계산했다." },
+    { type: "세계문학전집", title: "콜레라 시대의 사랑 1", author: "가브리엘 가르시아 마르케스", quote: "오십일 년 아홉 달 하고도 나흘, 내가 그녀를 기다린 시간이다." },
+    { type: "세계문학전집", title: "콜레라 시대의 사랑 2", author: "가브리엘 가르시아 마르케스", quote: "콜레라 창궐과 죽음의 위협 속에서도 사랑의 열병은 꺼지지 않았다." },
+    { type: "세계문학전집", title: "맥베스", author: "윌리엄 셰익스피어", quote: "아름다운 것은 추한 것이고, 추한 것은 아름다운 것이다." },
+    { type: "세계문학전집", title: "춘향전", author: "송성욱", quote: "이 도령의 옥중 상봉, 눈물로 피어난 굳은 절개여." }
+];
+// 🌍 [세계문학전집] 101~200번 전체 데이터
+const worldLitData_101_to_200 = [
+    { type: "세계문학전집", title: "페르디두르케", author: "비톨트 곰브로비치", quote: "인간은 타인의 얼굴을 통해서만 자신을 인식할 수 있다." },
+    { type: "세계문학전집", title: "포르노그라피아", author: "비톨트 곰브로비치", quote: "젊음과 늙음 사이의 기이하고 매혹적인 유희." },
+    { type: "세계문학전집", title: "인간 실격", author: "다자이 오사무", quote: "부끄럼 많은 생애를 보냈습니다. 저는 인간의 삶이라는 것을 도저히 이해할 수 없습니다." },
+    { type: "세계문학전집", title: "네루다의 우편배달부", author: "안토니오 스카르메타", quote: "시가 내게로 왔다. 나는 그것이 어디서 왔는지 모른다." },
+    { type: "세계문학전집", title: "이탈리아 기행 1", author: "요한 볼프강 폰 괴테", quote: "이제야 비로소 나는 진정으로 태어난 것 같다." },
+    { type: "세계문학전집", title: "이탈리아 기행 2", author: "요한 볼프강 폰 괴테", quote: "로마에 가면 누구나 자신의 본래 모습을 되찾는다." },
+    { type: "세계문학전집", title: "나무 위의 남작", author: "이탈로 칼비노", quote: "땅에 발을 딛지 않고도 세상을 온전히 사랑하는 법." },
+    { type: "세계문학전집", title: "달콤 쌉싸름한 초콜릿", author: "라우라 에스키벨", quote: "사랑과 요리는 불의 세기를 조절하는 데서 완성된다." },
+    { type: "세계문학전집", title: "제인 에어 1", author: "샬럿 브론테", quote: "나는 새가 아니며, 어떤 그물도 나를 옭아맬 수 없습니다." },
+    { type: "세계문학전집", title: "제인 에어 2", author: "샬럿 브론테", quote: "나의 영혼은 자유롭고, 나의 의지는 독립적입니다." },
+    { type: "세계문학전집", title: "크눌프", author: "헤르만 헤세", quote: "인생이란 이리저리 떠돌며 자신만의 노래를 부르는 바람과 같다." },
+    { type: "세계문학전집", title: "시계태엽 오렌지", author: "앤서니 버지스", quote: "선택할 수 없는 선함은 악함보다 나은가?" },
+    { type: "세계문학전집", title: "파리의 노트르담 1", author: "빅토르 위고", quote: "건축물은 인류의 가장 위대한 돌의 책이다." },
+    { type: "세계문학전집", title: "파리의 노트르담 2", author: "빅토르 위고", quote: "사랑은 흉측한 괴물마저도 울게 만든다." },
+    { type: "세계문학전집", title: "새로운 인생", author: "단테 알리기에리, 단테 가브리엘 로세티", quote: "내 마음의 주인이여, 보라, 사랑이 온다." },
+    { type: "세계문학전집", title: "로드 짐 1", author: "조지프 콘래드", quote: "누구나 마음속 깊은 곳에는 도망치고 싶은 바다가 있다." },
+    { type: "세계문학전집", title: "로드 짐 2", author: "조지프 콘래드", quote: "명예란 목숨을 걸고라도 지켜야 할 단 하나의 환상이다." },
+    { type: "세계문학전집", title: "폭풍의 언덕", author: "에밀리 브론테", quote: "그가 바로 나야. 내 영혼과 그의 영혼은 같은 것으로 만들어져 있어." },
+    { type: "세계문학전집", title: "텔크테에서의 만남", author: "귄터 그라스", quote: "말과 글이 무너진 시대에, 작가들은 폐허 위에서 시를 모았다." },
+    { type: "세계문학전집", title: "검찰관", author: "니콜라이 고골", quote: "거울에 비친 네 얼굴이 비뚤어졌다고 거울을 탓하지 마라." },
+    { type: "세계문학전집", title: "안개", author: "미겔 데 우나무노", quote: "우리는 모두 신의 꿈속에 존재하는 안개 같은 허상일 뿐이다." },
+    { type: "세계문학전집", title: "나사의 회전", author: "헨리 제임스", quote: "순수함 속에 숨겨진 가장 섬뜩한 악의 그림자." },
+    { type: "세계문학전집", title: "피츠제럴드 단편선", author: "F. 스콧 피츠제럴드", quote: "황금빛 화려함 뒤에 숨겨진 재즈 시대의 텅 빈 슬픔." },
+    { type: "세계문학전집", title: "목화밭의 고독 속에서", author: "베르나르마리 콜테스", quote: "욕망은 어두운 뒷골목에서 은밀하게 거래된다." },
+    { type: "세계문학전집", title: "돼지꿈", author: "황석영", quote: "진흙탕 같은 현실 속에서도 우리는 돼지꿈을 꾸며 내일을 산다." },
+    { type: "세계문학전집", title: "라셀라스", author: "새뮤얼 존슨", quote: "행복의 골짜기에서 벗어나야만 진정한 삶을 배울 수 있다." },
+    { type: "세계문학전집", title: "리어왕", author: "윌리엄 셰익스피어", quote: "내가 누구인지 말할 수 있는 자, 누구인가?" },
+    { type: "세계문학전집", title: "쿠오 바디스 1", author: "헨릭 시엔키에비츠", quote: "주여, 어디로 가시나이까?" },
+    { type: "세계문학전집", title: "쿠오 바디스 2", author: "헨릭 시엔키에비츠", quote: "불타는 로마 위로 영원히 꺼지지 않을 믿음이 피어났다." },
+    { type: "세계문학전집", title: "자기만의 방·3기니", author: "버지니아 울프", quote: "여성이 글을 쓰려면 돈과 자기만의 방이 있어야 한다." },
+    { type: "세계문학전집", title: "시르트의 바닷가", author: "쥘리앙 그라크", quote: "경계선 너머의 적을 기다리는 숨 막히는 고요의 시간." },
+    { type: "세계문학전집", title: "이성과 감성", author: "제인 오스틴", quote: "우리의 감정은 이성의 통제 아래 있을 때 비로소 우아해진다." },
+    { type: "세계문학전집", title: "바덴바덴에서의 여름", author: "레오니드 치프킨", quote: "도스토옙스키의 발자취를 따라 걷는 열정과 광기의 여름." },
+    { type: "세계문학전집", title: "새로운 인생", author: "오르한 파묵", quote: "어느 날 책 한 권을 읽었고, 내 온 삶이 바뀌어 버렸다." },
+    { type: "세계문학전집", title: "무지개 1", author: "D. H. 로렌스", quote: "두 영혼이 부딪히며 만들어내는 찬란하고 파괴적인 무지개." },
+    { type: "세계문학전집", title: "무지개 2", author: "D. H. 로렌스", quote: "어둠을 뚫고 솟아오르는 원초적인 생명력의 신비." },
+    { type: "세계문학전집", title: "인생의 베일", author: "서머싯 몸", quote: "환상의 베일이 걷힌 후 마주한 삶의 냉혹한 진실." },
+    { type: "세계문학전집", title: "보이지 않는 도시들", author: "이탈로 칼비노", quote: "기억은 우리가 지나온 모든 도시의 돌멩이 속에 깃들어 있다." },
+    { type: "세계문학전집", title: "연초 도매상 1", author: "존 바스", quote: "거대한 농담과도 같은 역사의 미로 속으로." },
+    { type: "세계문학전집", title: "연초 도매상 2", author: "존 바스", quote: "진실과 허구가 뒤섞인 한 편의 장대한 서사시." },
+    { type: "세계문학전집", title: "연초 도매상 3", author: "존 바스", quote: "세상은 결국 우리가 써 내려가는 이야기일 뿐이다." },
+    { type: "세계문학전집", title: "플로스 강의 물방앗간 1", author: "조지 엘리엇", quote: "강물은 우리의 모든 기억과 슬픔을 품고 바다로 흘러간다." },
+    { type: "세계문학전집", title: "플로스 강의 물방앗간 2", author: "조지 엘리엇", quote: "자연의 거대한 힘 앞에 인간의 욕망은 한낱 거품과 같다." },
+    { type: "세계문학전집", title: "연인", author: "마르그리트 뒤라스", quote: "그녀는 죽을 때까지 메콩강의 눅눅한 열기와 그 남자를 잊지 못했다." },
+    { type: "세계문학전집", title: "이름 없는 주드 1", author: "토머스 하디", quote: "가난과 편견의 벽에 부딪혀 산산조각 난 한 청년의 꿈." },
+    { type: "세계문학전집", title: "이름 없는 주드 2", author: "토머스 하디", quote: "우리는 태어나지 말았어야 했다는 슬픈 자각." },
+    { type: "세계문학전집", title: "제49호 품목의 경매", author: "토머스 핀천", quote: "우리가 믿는 진실 아래에는 거대한 음모의 네트워크가 숨어 있다." },
+    { type: "세계문학전집", title: "성역", author: "윌리엄 포크너", quote: "타락한 미국 남부의 습하고 어두운 악의 성역." },
+    { type: "세계문학전집", title: "무진기행", author: "김승옥", quote: "무진에 명산물이 없는 게 아니다. 무진의 명산물은 안개다." },
+    { type: "세계문학전집", title: "신곡(지옥)", author: "단테 알리기에리", quote: "이곳에 들어오는 자, 모든 희망을 버려라." },
+    { type: "세계문학전집", title: "신곡(연옥)", author: "단테 알리기에리", quote: "고통을 넘어 정화를 향해 오르는 일곱 개의 계단." },
+    { type: "세계문학전집", title: "신곡(천국)", author: "단테 알리기에리", quote: "태양과 뭇 별들을 움직이는 위대한 사랑이여." },
+    { type: "세계문학전집", title: "구덩이", author: "안드레이 플라토노프", quote: "유토피아를 건설하기 위해 우리는 스스로의 무덤을 팠다." },
+    { type: "세계문학전집", title: "카라마조프 가의 형제들 1", author: "표도르 도스토옙스키", quote: "신이 없다면 모든 것이 허용된다." },
+    { type: "세계문학전집", title: "카라마조프 가의 형제들 2", author: "표도르 도스토옙스키", quote: "한 알의 밀알이 땅에 떨어져 죽지 아니하면 한 알 그대로 있고, 죽으면 많은 열매를 맺느니라." },
+    { type: "세계문학전집", title: "카라마조프 가의 형제들 3", author: "표도르 도스토옙스키", quote: "지상에서 가장 중요한 것은 삶 자체를 사랑하는 것이다." },
+    { type: "세계문학전집", title: "지상의 양식", author: "앙드레 지드", quote: "모든 지식을 던져버리고 오직 너의 감각으로 세상을 만나라." },
+    { type: "세계문학전집", title: "밤의 군대들", author: "노먼 메일러", quote: "역사의 소용돌이 한가운데로 행진하는 지식인들의 밤." },
+    { type: "세계문학전집", title: "주홍 글자", author: "너새니얼 호손", quote: "A, 그것은 가슴에 새겨진 치욕이자 가장 뜨거운 사랑의 낙인이었다." },
+    { type: "세계문학전집", title: "깊은 강", author: "엔도 슈사쿠", quote: "어머니의 강 갠지스는 우리의 모든 슬픔과 죄업을 조용히 품어 안았다." },
+    { type: "세계문학전집", title: "욕망이라는 이름의 전차", author: "테네시 윌리엄스", quote: "나는 언제나 낯선 사람들의 친절에 의지해 살아왔어요." },
+    { type: "세계문학전집", title: "마사 퀘스트", author: "도리스 레싱", quote: "진정한 나를 찾기 위해 주어진 세계에 끝없이 질문을 던지는 소녀." },
+    { type: "세계문학전집", title: "운명의 딸 1", author: "이사벨 아옌데", quote: "버려진 아이, 피의 운명을 거슬러 황금의 땅으로 향하다." },
+    { type: "세계문학전집", title: "운명의 딸 2", author: "이사벨 아옌데", quote: "사랑이라는 나침반이 그녀를 자유라는 미지의 땅으로 이끌었다." },
+    { type: "세계문학전집", title: "모렐의 발명", author: "아돌포 비오이 카사레스", quote: "죽음을 넘어선 영원한 사랑을 영사기 속에 가두다." },
+    { type: "세계문학전집", title: "삼국유사", author: "일연", quote: "신화와 역사가 어우러진 옛 사람들의 눈부신 상상력." },
+    { type: "세계문학전집", title: "풀잎은 노래한다", author: "도리스 레싱", quote: "아프리카의 뜨거운 태양 아래 서서히 말라가는 백인 여자의 광기." },
+    { type: "세계문학전집", title: "파리의 우울", author: "보들레르", quote: "군중 속의 고독, 권태로운 도시의 가장 매혹적인 산책자." },
+    { type: "세계문학전집", title: "포스트맨은 벨을 두 번 울린다", author: "제임스 M. 케인", quote: "욕망과 범죄의 브레이크 없는 질주." },
+    { type: "세계문학전집", title: "썩은 잎", author: "가브리엘 가르시아 마르케스", quote: "죽은 자와 산 자의 경계가 허물어진 마콘도의 비극적 서막." },
+    { type: "세계문학전집", title: "모든 것이 산산이 부서지다", author: "치누아 아체베", quote: "백인들의 침략 앞에서 아프리카의 오랜 질서가 산산조각 나다." },
+    { type: "세계문학전집", title: "한여름 밤의 꿈", author: "윌리엄 셰익스피어", quote: "사랑의 길은 결코 평탄한 법이 없도다." },
+    { type: "세계문학전집", title: "로미오와 줄리엣", author: "윌리엄 셰익스피어", quote: "오, 로미오! 당신은 왜 로미오인가요?" },
+    { type: "세계문학전집", title: "분노의 포도 1", author: "존 스타인벡", quote: "배고픔이 빚어낸 분노의 포도가 대지 위에 무르익고 있다." },
+    { type: "세계문학전집", title: "분노의 포도 2", author: "존 스타인벡", quote: "어디든 사람들이 굶주림에 맞서 싸우는 곳에 제가 있을게요." },
+    { type: "세계문학전집", title: "괴테와의 대화 1", author: "요한 페터 에커만", quote: "위대한 정신과의 대화는 그 자체가 가장 훌륭한 학교다." },
+    { type: "세계문학전집", title: "괴테와의 대화 2", author: "요한 페터 에커만", quote: "우리는 모든 지혜를 다 배우기에는 너무 짧은 생을 산다." },
+    { type: "세계문학전집", title: "그물을 헤치고", author: "아이리스 머독", quote: "인생의 복잡한 그물망 속에서 진실의 실마리를 찾아서." },
+    { type: "세계문학전집", title: "브람스를 좋아하세요...", author: "프랑수아즈 사강", quote: "당신은 브람스를 좋아하나요? 낡은 레코드판처럼 익숙한 슬픔." },
+    { type: "세계문학전집", title: "카타리나 블룸의 잃어버린 명예", author: "하인리히 뵐", quote: "언론의 폭력은 총알보다 더 잔인하게 한 인간의 영혼을 살해한다." },
+    { type: "세계문학전집", title: "에덴의 동쪽 1", author: "존 스타인벡", quote: "인간에게는 선과 악을 선택할 수 있는 위대한 자유가 있다." },
+    { type: "세계문학전집", title: "에덴의 동쪽 2", author: "존 스타인벡", quote: "우리는 모두 카인의 후예들이지만, 용서를 통해 구원받을 수 있다." },
+    { type: "세계문학전집", title: "순수의 시대", author: "이디스 워튼", quote: "위선적인 뉴욕 사교계의 그물망 속에 갇혀버린 순수한 사랑." },
+    { type: "세계문학전집", title: "도둑 일기", author: "장 주네", quote: "나의 범죄는 사회를 향한 나의 가장 아름다운 저항의 시다." },
+    { type: "세계문학전집", title: "나자", author: "앙드레 브르통", quote: "아름다움은 경련을 일으키는 것이거나, 아니면 아무것도 아니다." },
+    { type: "세계문학전집", title: "캐치-22 1", author: "조지프 헬러", quote: "살기 위해 미쳐야 하지만, 미쳤다고 증명하면 전장으로 돌아가야 한다." },
+    { type: "세계문학전집", title: "캐치-22 2", author: "조지프 헬러", quote: "이 미친 세상에서 살아남는 유일한 방법은 같이 미치는 것이다." },
+    { type: "세계문학전집", title: "숄로호프 단편선", author: "미하일 알렉산드로비치 숄로호프", quote: "가혹한 전쟁 속에서도 인간애는 잡초처럼 끈질기게 피어난다." },
+    { type: "세계문학전집", title: "말", author: "장폴 사르트르", quote: "단어들은 사물을 대체할 수 없다는 것을 깨달았을 때, 나는 작가가 되었다." },
+    { type: "세계문학전집", title: "보이지 않는 인간 1", author: "랠프 엘리슨", quote: "나는 흑인이기 때문에 투명 인간으로 살아갈 수밖에 없었다." },
+    { type: "세계문학전집", title: "보이지 않는 인간 2", author: "랠프 엘리슨", quote: "지하에 숨어 전구를 밝히며 나를 지운 세상에 복수하리라." },
+    { type: "세계문학전집", title: "왑샷 가문 연대기", author: "존 치버", quote: "몰락해 가는 가문의 기이하고도 씁쓸한 코미디." },
+    { type: "세계문학전집", title: "왑샷 가문 몰락기", author: "존 치버", quote: "미국적 환상의 붕괴, 그 끝에 남은 서글픈 위안." },
+    { type: "세계문학전집", title: "필립과 다른 사람들", author: "세스 노터봄", quote: "타인의 시선을 통해 나의 존재를 확인하는 쓸쓸한 여행." },
+    { type: "세계문학전집", title: "하드리아누스 황제의 회상록 1", author: "마르그리트 유르스나르", quote: "나는 세계를 지배했지만, 나 자신을 지배하지는 못했다." },
+    { type: "세계문학전집", title: "하드리아누스 황제의 회상록 2", author: "마르그리트 유르스나르", quote: "죽음을 앞둔 황제의 가장 인간적이고 철학적인 고백." },
+    { type: "세계문학전집", title: "소피의 선택 1", author: "윌리엄 스타이런", quote: "홀로코스트의 그림자는 살아남은 자의 영혼마저 질식시켰다." },
+    { type: "세계문학전집", title: "소피의 선택 2", author: "윌리엄 스타이런", quote: "어느 아이를 죽음으로 보낼 것인가, 신마저 외면한 잔혹한 선택." },
+    { type: "세계문학전집", title: "피츠제럴드 단편선 2", author: "F. 스콧 피츠제럴드", quote: "잃어버린 환상을 향해 건배를 던지는 패배자들의 우아함." },
+    { type: "세계문학전집", title: "홍길동전", author: "허균", quote: "호형호제하지 못하는 한을 품고 적서차별의 벽을 부수다." }
+];
+// 🌍 [세계문학전집] 201~300번 전체 데이터
+const worldLitData_201_to_300 = [
+    { type: "세계문학전집", title: "요술 부지깽이", author: "로버트 쿠버", quote: "동화의 해체, 그 기괴하고도 잔혹한 상상력의 끝." },
+    { type: "세계문학전집", title: "북호텔", author: "외젠 다비", quote: "파리 변두리 낡은 호텔을 스쳐 가는 밑바닥 인생들의 고단한 숨결." },
+    { type: "세계문학전집", title: "톰 소여의 모험", author: "마크 트웨인", quote: "미시시피강의 자유로운 바람을 맞으며 우리는 진짜 세상을 배웠다." },
+    { type: "세계문학전집", title: "금오신화", author: "김시습", quote: "산 자와 죽은 자의 경계를 넘나드는 기이하고도 슬픈 사랑 이야기." },
+    { type: "세계문학전집", title: "테스 1", author: "토머스 하디", quote: "순결한 여인에게 세상은 너무도 가혹한 잣대를 들이밀었다." },
+    { type: "세계문학전집", title: "테스 2", author: "토머스 하디", quote: "스톤헨지의 제단 위에서 그녀는 마침내 모든 굴레를 벗어던졌다." },
+    { type: "세계문학전집", title: "브루스터플레이스의 여자들", author: "글로리아 네일러", quote: "막다른 골목에 내몰린 흑인 여성들이 피워낸 강인한 연대의 뿌리." },
+    { type: "세계문학전집", title: "더 이상 평안은 없다", author: "치누아 아체베", quote: "서구의 가치관과 전통의 충돌 속에서 갈 곳을 잃어버린 아프리카의 청춘." },
+    { type: "세계문학전집", title: "그레인지 코플랜드의 세 번째 인생", author: "앨리스 워커", quote: "폭력과 절망의 굴레를 끊고 마침내 찾아낸 존엄이라는 이름의 구원." },
+    { type: "세계문학전집", title: "어느 시골 신부의 일기", author: "조르주 베르나노스", quote: "모든 것이 은총이다. 가난과 질병, 심지어 고독의 심연 속에서도." },
+    { type: "세계문학전집", title: "타라스 불바", author: "니콜라이 고골", quote: "조국을 배신한 아들을 향해 아버지는 주저 없이 방아쇠를 당겼다." },
+    { type: "세계문학전집", title: "위대한 유산 1", author: "찰스 디킨스", quote: "안개 낀 늪지대에서 만난 탈옥수가 소년의 운명을 통째로 뒤바꿨다." },
+    { type: "세계문학전집", title: "위대한 유산 2", author: "찰스 디킨스", quote: "신사의 허울이 벗겨진 자리, 비로소 진짜 위대한 유산의 의미를 깨닫다." },
+    { type: "세계문학전집", title: "면도날", author: "서머싯 몸", quote: "구원으로 가는 길은 면도날 위를 걷는 것만큼이나 험난하다." },
+    { type: "세계문학전집", title: "성채 1", author: "A. J. 크로닌", quote: "이상주의자 의사가 부패한 의료계의 성벽에 온몸으로 부딪치다." },
+    { type: "세계문학전집", title: "성채 2", author: "A. J. 크로닌", quote: "모든 것을 잃은 폐허 위에서, 그는 다시 생명을 살리는 성채를 쌓아 올렸다." },
+    { type: "세계문학전집", title: "오이디푸스 왕", author: "소포클레스", quote: "오, 빛이여! 내가 너를 보는 것도 이번이 마지막이 되기를." },
+    { type: "세계문학전집", title: "세일즈맨의 죽음", author: "아서 밀러", quote: "그는 미소와 구두닦이만으로 이 거대한 자본주의를 버텨내려 했다." },
+    { type: "세계문학전집", title: "안나 카레니나 1", author: "레프 톨스토이", quote: "행복한 가정은 모두 엇비슷하지만, 불행한 가정은 불행한 이유가 제각기 다르다." },
+    { type: "세계문학전집", title: "안나 카레니나 2", author: "레프 톨스토이", quote: "거부할 수 없는 정열은 그녀를 질식할 듯한 위선의 사회 밖으로 끌어냈다." },
+    { type: "세계문학전집", title: "안나 카레니나 3", author: "레프 톨스토이", quote: "기차의 육중한 바퀴 아래서, 사랑과 파멸의 서사는 마침내 끝을 맺었다." },
+    { type: "세계문학전집", title: "오스카 와일드 작품선", author: "오스카 와일드", quote: "나는 내 천재성을 삶에 쏟았고, 작품에는 재능만을 부었을 뿐이다." },
+    { type: "세계문학전집", title: "벨아미", author: "기 드 모파상", quote: "아름다운 외모 하나로 타락한 사교계를 정복한 비열하고도 매혹적인 야심가." },
+    { type: "세계문학전집", title: "파스쿠알 두아르테 가족", author: "카밀로 호세 셀라", quote: "스페인의 타는 듯한 태양 아래, 폭력은 숙명처럼 유전되었다." },
+    { type: "세계문학전집", title: "시칠리아에서의 대화", author: "엘리오 비토리니", quote: "절망으로 얼룩진 고향 땅에서 다시 마주한 삶의 근원적 슬픔." },
+    { type: "세계문학전집", title: "길 위에서 1", author: "잭 케루악", quote: "길이 열려 있는 한 우리는 달려야 한다. 목적지 따위는 중요하지 않다." },
+    { type: "세계문학전집", title: "길 위에서 2", author: "잭 케루악", quote: "끝없는 도로 위에서 우리는 미친 듯이 자유롭고, 완벽하게 길을 잃었다." },
+    { type: "세계문학전집", title: "우리 시대의 영웅", author: "미하일 레르몬토프", quote: "권태와 우울로 무장한 잉여인간, 그는 정녕 우리 시대의 자화상인가." },
+    { type: "세계문학전집", title: "아우라", author: "카를로스 푸엔테스", quote: "어둠과 이끼 냄새 속에서 영원한 젊음을 욕망하는 기이한 환상극." },
+    { type: "세계문학전집", title: "클링조어의 마지막 여름", author: "헤르만 헤세", quote: "죽음을 예감한 화가는 여름의 태양처럼 자신의 모든 것을 캔버스에 불태웠다." },
+    { type: "세계문학전집", title: "리스본의 겨울", author: "안토니오 무뇨스 몰리나", quote: "재즈 선율을 타고 흐르는 음모와 도피, 그리고 차가운 겨울 냄새." },
+    { type: "세계문학전집", title: "뻐꾸기 둥지 위로 날아간 새", author: "켄 키지", quote: "통제된 수용소의 거대한 기계 장치에 맞서 광기로 자유를 쟁취하다." },
+    { type: "세계문학전집", title: "페널티킥 앞에 선 골키퍼의 불안", author: "페터 한트케", quote: "살인을 저지른 후에도 세상은 아무 일 없었다는 듯 기계적으로 돌아갔다." },
+    { type: "세계문학전집", title: "참을 수 없는 존재의 가벼움", author: "밀란 쿤데라", quote: "우리가 선택할 수 있는 단 한 번의 삶은 한 번도 살지 않은 것과 같다." },
+    { type: "세계문학전집", title: "바다여, 바다여 1", author: "아이리스 머독", quote: "오만과 집착으로 점철된 사랑은 잔잔한 바다에 거센 파도를 불러왔다." },
+    { type: "세계문학전집", title: "바다여, 바다여 2", author: "아이리스 머독", quote: "모든 환상이 산산이 부서진 후, 비로소 진짜 바다의 얼굴을 마주하다." },
+    { type: "세계문학전집", title: "한 줌의 먼지", author: "에벌린 워", quote: "문명의 허영심은 정글의 야만 속에서 한 줌의 먼지로 전락했다." },
+    { type: "세계문학전집", title: "뜨거운 양철 지붕 위의 고양이·유리 동물원", author: "테네시 윌리엄스", quote: "깨지기 쉬운 유리 동물들처럼, 우리는 각자의 환상 속에 숨어 산다." },
+    { type: "세계문학전집", title: "지하로부터의 수기", author: "표도르 도스토옙스키", quote: "나는 병든 인간이다... 나는 악한 인간이다. 나는 볼품없는 인간이다." },
+    { type: "세계문학전집", title: "키메라", author: "존 바스", quote: "신화와 현실의 경계를 허무는 포스트모더니즘의 유쾌한 마법." },
+    { type: "세계문학전집", title: "반쪼가리 자작", author: "이탈로 칼비노", quote: "온전한 인간보다 반쪽짜리 인간이 세상의 슬픔을 더 깊이 이해한다." },
+    { type: "세계문학전집", title: "벌집", author: "카밀로 호세 셀라", quote: "내전 직후 마드리드의 카페, 무기력한 벌레들처럼 웅크린 군상들." },
+    { type: "세계문학전집", title: "불멸", author: "밀란 쿤데라", quote: "인간은 죽지만, 누군가의 기억 속에 남아 불멸의 제스처가 되기를 욕망한다." },
+    { type: "세계문학전집", title: "파우스트 박사 1", author: "토마스 만", quote: "절대적인 예술적 영감을 얻기 위해 악마와 피의 계약을 맺은 천재." },
+    { type: "세계문학전집", title: "파우스트 박사 2", author: "토마스 만", quote: "광기와 파멸로 치닫는 조국의 비극이 그의 불협화음 속에 녹아들었다." },
+    { type: "세계문학전집", title: "사랑할 때와 죽을 때", author: "에리히 마리아 레마르크", quote: "잿더미가 된 전장에서도 사랑은 가장 처절하게 피어났다." },
+    { type: "세계문학전집", title: "누가 버지니아 울프를 두려워하랴?", author: "에드워드 올비", quote: "부부라는 이름의 지옥, 서로를 향해 쏘아붙이는 잔인한 진실 게임." },
+    { type: "세계문학전집", title: "인형의 집", author: "헨리크 입센", quote: "나는 더 이상 당신의 귀여운 종달새도, 순종적인 인형도 아닙니다." },
+    { type: "세계문학전집", title: "위폐범들", author: "앙드레 지드", quote: "현실은 모방되고 진실은 위조된다, 누가 진짜 위폐범인가." },
+    { type: "세계문학전집", title: "무정", author: "이광수", quote: "조선의 낡은 관습을 깨고 새로운 시대의 사랑과 계몽을 부르짖다." },
+    { type: "세계문학전집", title: "의지와 운명 1", author: "카를로스 푸엔테스", quote: "얽히고설킨 멕시코의 현대사 속에서 두 남자의 운명이 교차한다." },
+    { type: "세계문학전집", title: "의지와 운명 2", author: "카를로스 푸엔테스", quote: "운명을 이기려는 의지는 결국 거대한 역사 앞에 무릎을 꿇었다." },
+    { type: "세계문학전집", title: "폭력적인 삶", author: "피에르 파올로 파솔리니", quote: "로마 빈민가의 거친 밑바닥, 오직 폭력만이 유일한 언어였다." },
+    { type: "세계문학전집", title: "거장과 마르가리타", author: "미하일 불가코프", quote: "모스크바에 강림한 악마가 공산주의의 위선을 신랄하게 조롱한다." },
+    { type: "세계문학전집", title: "경이로운 도시 1", author: "에두아르도 멘도사", quote: "바르셀로나, 몽상가와 사기꾼들이 만들어낸 기적의 도시." },
+    { type: "세계문학전집", title: "경이로운 도시 2", author: "에두아르도 멘도사", quote: "거대한 성장의 이면에 숨겨진 피와 배신의 그림자." },
+    { type: "세계문학전집", title: "야콥을 둘러싼 추측들", author: "우베 욘존", quote: "분단된 조국, 한 남자의 기묘한 죽음을 둘러싼 진실의 파편들." },
+    { type: "세계문학전집", title: "왕자와 거지", author: "마크 트웨인", quote: "옷 한 벌이 바뀌었을 뿐인데, 세상은 완전히 다른 얼굴을 보여주었다." },
+    { type: "세계문학전집", title: "존재하지 않는 기사", author: "이탈로 칼비노", quote: "갑옷 속에는 아무것도 없었지만, 그는 누구보다 완벽한 기사였다." },
+    { type: "세계문학전집", title: "눈먼 암살자 1", author: "마거릿 애트우드", quote: "과거의 기억은 눈먼 암살자처럼 조용히 다가와 심장을 찌른다." },
+    { type: "세계문학전집", title: "눈먼 암살자 2", author: "마거릿 애트우드", quote: "겹겹이 싸인 이야기의 미로 속에서 마침내 드러나는 치명적 진실." },
+    { type: "세계문학전집", title: "베니스의 상인", author: "윌리엄 셰익스피어", quote: "살 1파운드를 가져가되, 피는 단 한 방울도 흘려서는 안 된다." },
+    { type: "세계문학전집", title: "말리나", author: "잉에보르크 바흐만", quote: "나라는 존재는 서서히 분열되어 끝내 벽 속으로 사라지고 말았다." },
+    { type: "세계문학전집", title: "사볼타 사건의 진실", author: "에두아르도 멘도사", quote: "음모와 암살로 얼룩진 바르셀로나 노동 운동의 숨겨진 비화." },
+    { type: "세계문학전집", title: "뒤렌마트 희곡선", author: "프리드리히 뒤렌마트", quote: "정의는 돈으로 살 수 있고, 인간의 도덕은 한없이 타락할 수 있다." },
+    { type: "세계문학전집", title: "이방인", author: "알베르 카뮈", quote: "오늘 엄마가 죽었다. 아니 어쩌면 어제." },
+    { type: "세계문학전집", title: "페스트", author: "알베르 카뮈", quote: "페스트균은 결코 죽거나 소멸하지 않는다. 그것은 끈질기게 인간을 기다린다." },
+    { type: "세계문학전집", title: "검은 튤립", author: "알렉상드르 뒤마", quote: "정치적 폭동 속에서도 완벽한 검은 튤립을 향한 집념은 피어난다." },
+    { type: "세계문학전집", title: "베를린 알렉산더 광장 1", author: "알프레트 되블린", quote: "거대한 도시는 가난한 자들을 집어삼키는 잔혹한 기계다." },
+    { type: "세계문학전집", title: "베를린 알렉산더 광장 2", author: "알프레트 되블린", quote: "선하게 살려던 발버둥은 결국 미친 도시의 소음 속에 파묻혔다." },
+    { type: "세계문학전집", title: "하얀 성", author: "오르한 파묵", quote: "나와 똑같이 생긴 적과의 대화 속에서 자아의 경계가 무너진다." },
+    { type: "세계문학전집", title: "푸슈킨 선집", author: "알렉산드르 푸슈킨", quote: "삶이 그대를 속일지라도 슬퍼하거나 노하지 말라." },
+    { type: "세계문학전집", title: "유리알 유희 1", author: "헤르만 헤세", quote: "모든 학문과 예술의 정점을 아우르는 지상 최고의 지적 유희." },
+    { type: "세계문학전집", title: "유리알 유희 2", author: "헤르만 헤세", quote: "완벽한 질서의 세계를 버리고 그는 다시 세속의 혼돈 속으로 뛰어들었다." },
+    { type: "세계문학전집", title: "픽션들", author: "호르헤 루이스 보르헤스", quote: "이 세계는 끝없는 미로이며, 우리가 읽는 책들은 무한한 도서관이다." },
+    { type: "세계문학전집", title: "신의 화살", author: "치누아 아체베", quote: "제사장이 쏜 신의 화살은 결국 자신과 부족의 심장을 꿰뚫었다." },
+    { type: "세계문학전집", title: "빌헬름 텔·간계와 사랑", author: "프리드리히 실러", quote: "아들의 머리 위에 놓인 사과를 명중시키며 압제에 맞선 자유의 외침." },
+    { type: "세계문학전집", title: "노인과 바다", author: "어니스트 헤밍웨이", quote: "인간은 파괴될 수는 있어도 패배할 수는 없다." },
+    { type: "세계문학전집", title: "무기여 잘 있어라", author: "어니스트 헤밍웨이", quote: "전쟁의 참상 속에서 싹튼 사랑마저 운명은 무참히 짓밟았다." },
+    { type: "세계문학전집", title: "태양은 다시 떠오른다", author: "어니스트 헤밍웨이", quote: "우리는 모두 상실의 시대를 걷는 길 잃은 세대다." },
+    { type: "세계문학전집", title: "알레프", author: "호르헤 루이스 보르헤스", quote: "지하실의 작은 점 하나에 우주의 모든 시간과 공간이 모여 있었다." },
+    { type: "세계문학전집", title: "일곱 박공의 집", author: "너새니얼 호손", quote: "저주받은 가문의 저택, 핏빛 과거가 현재를 유령처럼 배회한다." },
+    { type: "세계문학전집", title: "에마", author: "제인 오스틴", quote: "타인의 마음을 마음대로 조종할 수 있다는 오만이 빚어낸 로맨스." },
+    { type: "세계문학전집", title: "죄와 벌 1", author: "표도르 도스토옙스키", quote: "이것은 범죄가 아니다. 나는 그저 사회의 이를 잡았을 뿐이다." },
+    { type: "세계문학전집", title: "죄와 벌 2", author: "표도르 도스토옙스키", quote: "고통을 통해 영혼이 정화되는 시베리아의 눈 덮인 벌판." },
+    { type: "세계문학전집", title: "시련", author: "아서 밀러", quote: "거짓된 광기가 이성을 집어삼킬 때, 마녀사냥은 다시 시작된다." },
+    { type: "세계문학전집", title: "모두가 나의 아들", author: "아서 밀러", quote: "전쟁의 탐욕이 빚어낸 부품의 결함은 결국 아들의 목숨을 앗아갔다." },
+    { type: "세계문학전집", title: "누구를 위하여 종은 울리나 1", author: "어니스트 헤밍웨이", quote: "세상 그 어떤 사람도 그 자체로 온전한 섬은 아니다." },
+    { type: "세계문학전집", title: "누구를 위하여 종은 울리나 2", author: "어니스트 헤밍웨이", quote: "누구를 위하여 종이 울리는지 알고자 하지 말라, 종은 그대를 위해 울린다." },
+    { type: "세계문학전집", title: "구르브 연락 없다", author: "에두아르도 멘도사", quote: "지구라는 기이한 행성에서 길을 잃은 외계인의 유쾌한 스페인 표류기." },
+    { type: "세계문학전집", title: "데카메론 1", author: "조반니 보카치오", quote: "흑사병의 공포를 피해 피렌체를 떠난 열 명의 유쾌한 이야기 축제." },
+    { type: "세계문학전집", title: "데카메론 2", author: "조반니 보카치오", quote: "욕망과 위선을 조롱하는 중세 인간들의 적나라하고도 발칙한 초상." },
+    { type: "세계문학전집", title: "데카메론 3", author: "조반니 보카치오", quote: "죽음의 그림자조차 가릴 수 없었던 삶을 향한 강렬한 환희." },
+    { type: "세계문학전집", title: "나누어진 하늘", author: "크리스타 볼프", quote: "장벽은 하늘마저 둘로 나누었고, 우리의 사랑도 함께 갈라놓았다." },
+    { type: "세계문학전집", title: "제브데트 씨와 아들들 1", author: "오르한 파묵", quote: "이스탄불의 한 가문이 겪어낸 격동의 터키 근현대사." },
+    { type: "세계문학전집", title: "제브데트 씨와 아들들 2", author: "오르한 파묵", quote: "전통과 서구화의 충돌 속에서 세대 간의 갈등은 끝없이 반복된다." },
+    { type: "세계문학전집", title: "여인의 초상 1", author: "헨리 제임스", quote: "자유를 갈망하던 순수한 영혼이 구대륙의 치밀한 함정에 빠지다." },
+    { type: "세계문학전집", title: "여인의 초상 2", author: "헨리 제임스", quote: "새장 속에 갇힌 새는 마침내 자신의 기만적인 운명을 마주했다." },
+    { type: "세계문학전집", title: "압살롬, 압살롬!", author: "윌리엄 포크너", quote: "폭력과 인종 차별로 얼룩진 미국 남부, 몰락해 가는 가문의 끔찍한 연대기." },
+    { type: "세계문학전집", title: "이상 소설 전집", author: "이상", quote: "박제가 되어버린 천재를 아시오? 나는 유쾌하오." }
+];
+// 🌍 [세계문학전집] 301~490번 전체 데이터 (결측치 제외)
+const worldLitData_301_to_490 = [
+    { type: "세계문학전집", title: "레 미제라블 1", author: "빅토르 위고", quote: "사랑하는 사람을 볼 수 있다는 것, 그것이 곧 신을 보는 것이다." },
+    { type: "세계문학전집", title: "레 미제라블 2", author: "빅토르 위고", quote: "어둠 속에서도 영혼은 별빛을 향해 자라난다." },
+    { type: "세계문학전집", title: "레 미제라블 3", author: "빅토르 위고", quote: "바리케이드 위에서 청춘들은 가장 뜨거운 피를 흘렸다." },
+    { type: "세계문학전집", title: "레 미제라블 4", author: "빅토르 위고", quote: "가장 끔찍한 절망 속에서 피어난 가장 순수한 자비." },
+    { type: "세계문학전집", title: "레 미제라블 5", author: "빅토르 위고", quote: "그는 잠들었다. 운명이 아무리 가혹했어도 그는 살았다." },
+    { type: "세계문학전집", title: "관객모독", author: "페터 한트케", quote: "여러분은 지금 연극을 보고 있지 않습니다. 이것은 현실입니다." },
+    { type: "세계문학전집", title: "더블린 사람들", author: "제임스 조이스", quote: "눈은 살아 있는 모든 자와 죽은 모든 자들 위로 고요히 내리고 있었다." },
+    { type: "세계문학전집", title: "에드거 앨런 포 단편선", author: "에드거 앨런 포", quote: "진정한 공포는 외부의 유령이 아니라 내 안의 심연에서 온다." },
+    { type: "세계문학전집", title: "보이체크·당통의 죽음", author: "게오르크 뷔히너", quote: "혁명은 사투르누스처럼 자신의 자식들을 집어삼킨다." },
+    { type: "세계문학전집", title: "노르웨이의 숲", author: "무라카미 하루키", quote: "어디인지 모를 곳에서 나는 애타게 미도리를 부르고 있었다." },
+    { type: "세계문학전집", title: "운명론자 자크와 그의 주인", author: "드니 디드로", quote: "모든 것은 하늘에 쓰여 있는 대로 일어날 뿐입니다." },
+    { type: "세계문학전집", title: "헤밍웨이 단편선 1", author: "어니스트 헤밍웨이", quote: "절망의 밑바닥에서 길어 올린 가장 건조하고도 투명한 문장들." },
+    { type: "세계문학전집", title: "헤밍웨이 단편선 2", author: "어니스트 헤밍웨이", quote: "아무것도 아닌 것들의 의미를 찾기 위해 우리는 계속 불을 밝혀야 한다." },
+    { type: "세계문학전집", title: "피라미드", author: "윌리엄 골딩", quote: "평범한 마을의 이면에 숨겨진 계급의 잔혹한 피라미드." },
+    { type: "세계문학전집", title: "닫힌 방, 악마와 선한 신", author: "장폴 사르트르", quote: "지옥, 그것은 바로 타인들이다." },
+    { type: "세계문학전집", title: "등대로", author: "버지니아 울프", quote: "시간은 무심히 흐르고, 등대의 불빛만이 어둠을 가른다." },
+    { type: "세계문학전집", title: "한국 희곡선 1", author: "양승국 (편)", quote: "식민지 시대의 억압 속에서도 무대 위 민중의 목소리는 살아있었다." },
+    { type: "세계문학전집", title: "한국 희곡선 2", author: "양승국 (편)", quote: "해방과 분단의 비극을 온몸으로 연기한 우리들의 슬픈 자화상." },
+    { type: "세계문학전집", title: "여자의 일생", author: "기 드 모파상", quote: "인생이란 사람들이 생각하는 것만큼 그렇게 좋지도 나쁘지도 않답니다." },
+    { type: "세계문학전집", title: "의식", author: "세스 노터봄", quote: "우리는 행위가 끝난 뒤에야 비로소 그 의미를 깨닫는 의식 속에 산다." },
+    { type: "세계문학전집", title: "육체의 악마", author: "레몽 라디게", quote: "사춘기의 반항심과 전쟁의 혼란이 빚어낸 위태로운 사랑의 유희." },
+    { type: "세계문학전집", title: "감정 교육 1", author: "귀스타브 플로베르", quote: "청춘의 허망한 열정은 파리의 우울한 안개 속으로 흩어졌다." },
+    { type: "세계문학전집", title: "감정 교육 2", author: "귀스타브 플로베르", quote: "그때가 우리 인생에서 가장 좋은 시절이었어." },
+    { type: "세계문학전집", title: "불타는 평원", author: "후안 룰포", quote: "불타는 태양 아래 남겨진 멕시코 농민들의 마른 침묵." },
+    { type: "세계문학전집", title: "위대한 몬느", author: "알랭푸르니에", quote: "잃어버린 신비로운 영지를 찾아서 헤매는 영원한 소년의 초상." },
+    { type: "세계문학전집", title: "라쇼몬", author: "아쿠타가와 류노스케", quote: "살기 위해 악을 선택하는 인간의 벌거벗은 이기심." },
+    { type: "세계문학전집", title: "반바지 당나귀", author: "앙리 보스코", quote: "어린 시절의 환상과 프로방스의 마법 같은 자연." },
+    { type: "세계문학전집", title: "정복자들", author: "앙드레 말로", quote: "행동하지 않는 사상은 허구이며, 스스로의 운명을 개척하는 자가 정복자다." },
+    { type: "세계문학전집", title: "우리 동네 아이들 1", author: "나지브 마흐푸즈", quote: "이집트 뒷골목에 얽힌 세대 간의 장대한 신화적 서사." },
+    { type: "세계문학전집", title: "우리 동네 아이들 2", author: "나지브 마흐푸즈", quote: "권력과 반역의 굴레는 카이로의 모래바람처럼 끊임없이 반복된다." },
+    { type: "세계문학전집", title: "개선문 1", author: "에리히 마리아 레마르크", quote: "파리의 어둠 속, 갈 곳 없는 망명자들의 처절한 사랑과 연대." },
+    { type: "세계문학전집", title: "개선문 2", author: "에리히 마리아 레마르크", quote: "전쟁의 먹구름이 개선문을 덮쳐올지라도 우리는 오늘 밤 샴페인을 마신다." },
+    { type: "세계문학전집", title: "사바나의 개미 언덕", author: "치누아 아체베", quote: "부패한 독재 정권 앞에서 지식인들의 침묵은 결국 공범이 된다." },
+    { type: "세계문학전집", title: "게걸음으로", author: "귄터 그라스", quote: "역사의 진실은 똑바로 걷지 못하고 늘 게걸음치듯 다가온다." },
+    { type: "세계문학전집", title: "코스모스", author: "비톨트 곰브로비치", quote: "우연한 징후들을 엮어 미친 우주를 창조하려는 편집증적 탐정극." },
+    { type: "세계문학전집", title: "좁은 문•전원교향곡•배덕자", author: "앙드레 지드", quote: "주여, 제게 허락하신 그 좁은 문으로 들어가기를 원하나이다." },
+    { type: "세계문학전집", title: "암 병동 1", author: "알렉산드르 솔제니친", quote: "암 병동은 죽음을 기다리는 곳이 아니라 진실을 말할 수 있는 유일한 해방구였다." },
+    { type: "세계문학전집", title: "암 병동 2", author: "알렉산드르 솔제니친", quote: "육체의 고통 앞에서는 권력자도 노동자도 모두 발가벗겨진 인간일 뿐이다." },
+    { type: "세계문학전집", title: "피의 꽃잎들", author: "응구기 와 시옹오", quote: "새로운 아프리카의 자본가들은 이전의 백인들보다 더 잔혹하게 피를 빨아먹었다." },
+    { type: "세계문학전집", title: "운명", author: "임레 케르테스", quote: "아우슈비츠의 일상에서도 우리는 아주 가끔 행복이라는 것을 느꼈다." },
+    { type: "세계문학전집", title: "벌거벗은 자와 죽은자 1", author: "노먼 메일러", quote: "전쟁은 인간을 영웅으로 만드는 것이 아니라 짐승으로 환원시킨다." },
+    { type: "세계문학전집", title: "벌거벗은 자와 죽은자 2", author: "노먼 메일러", quote: "태평양의 열대 우림 속에서 군대의 위계는 서서히 부패해갔다." },
+    { type: "세계문학전집", title: "시지프 신화", author: "알베르 카뮈", quote: "부조리한 세계에 맞서는 유일한 방법은 그 돌을 끝없이 밀어 올리는 것이다." },
+    { type: "세계문학전집", title: "뇌우", author: "차오위", quote: "봉건 시대의 억눌린 욕망이 뇌우처럼 폭발하여 가문을 집어삼키다." },
+    { type: "세계문학전집", title: "모옌 중단편선", author: "모옌", quote: "붉은 수수밭에 흐르는 중국 민중들의 질기고도 투박한 생명력." },
+    { type: "세계문학전집", title: "일야서", author: "한사오궁", quote: "하룻밤의 고백 속에 담긴 문화대혁명 세대의 뼈아픈 상흔." },
+    { type: "세계문학전집", title: "상속자들", author: "윌리엄 골딩", quote: "새로운 호모 사피엔스의 도래, 그것은 순수한 네안데르탈인의 멸망이었다." },
+    { type: "세계문학전집", title: "설득", author: "모옌", quote: "과거의 아픔을 딛고 다시 나아가야 한다는 조용하지만 강력한 설득." },
+    { type: "세계문학전집", title: "히로시마 내 사랑", author: "마르그리트 뒤라스", quote: "당신은 히로시마에서 아무것도 보지 못했어요. 아무것도." },
+    { type: "세계문학전집", title: "오 헨리 단편선", author: "오 헨리", quote: "가장 초라한 선물 속에 담긴 세상에서 가장 현명한 사랑." },
+    { type: "세계문학전집", title: "올리버 트위스트 1", author: "찰스 디킨스", quote: "조금만 더 주세요. 굶주린 고아 소년의 조심스러운, 그러나 위대한 반란." },
+    { type: "세계문학전집", title: "올리버 트위스트 2", author: "찰스 디킨스", quote: "런던의 시궁창 속에서도 선량함은 기적처럼 빛을 발했다." },
+    { type: "세계문학전집", title: "전쟁과 평화 1", author: "레프 톨스토이", quote: "전쟁의 참혹함 앞에서 귀족들의 허영은 산산조각 나고." },
+    { type: "세계문학전집", title: "전쟁과 평화 2", author: "레프 톨스토이", quote: "광활한 러시아 대륙, 포화 속에서 싹트는 삶과 사랑의 교향곡." },
+    { type: "세계문학전집", title: "전쟁과 평화 3", author: "레프 톨스토이", quote: "역사를 움직이는 것은 영웅이 아니라 민중들의 보이지 않는 힘이다." },
+    { type: "세계문학전집", title: "전쟁과 평화 4", author: "레프 톨스토이", quote: "눈 덮인 대지 위에서 평화를 되찾은 영혼들의 경건한 숨결." },
+    { type: "세계문학전집", title: "다시 찾은 브라이즈헤드", author: "에벌린 워", quote: "화려했던 귀족 가문의 저택에 감도는 쇠락과 상실의 노스탤지어." },
+    { type: "세계문학전집", title: "아무도 대령에게 편지하지 않다", author: "가브리엘 가르시아 마르케스", quote: "연금은 오지 않았지만, 대령은 자존심이라는 단 하나의 재산을 지켰다." },
+    { type: "세계문학전집", title: "사양", author: "다자이 오사무", quote: "기울어가는 석양처럼 몰락하는 귀족, 그리고 새로운 삶을 선언한 여자." },
+    { type: "세계문학전집", title: "좌절", author: "임레 케르테스", quote: "수용소에서 살아남았다는 사실 자체가 이미 하나의 거대한 좌절이었다." },
+    { type: "세계문학전집", title: "닥터 지바고 1", author: "보리스 파스테르나크", quote: "혁명의 소용돌이도 유리 지바고의 시적인 영혼을 파괴하지 못했다." },
+    { type: "세계문학전집", title: "닥터 지바고 2", author: "보리스 파스테르나크", quote: "라라와의 이별, 얼어붙은 대지 위로 하염없이 눈이 내렸다." },
+    { type: "세계문학전집", title: "노생거 사원", author: "제인 오스틴", quote: "고딕 소설에 빠진 소녀의 엉뚱한 상상이 불러온 유쾌한 성장기." },
+    { type: "세계문학전집", title: "개구리", author: "모옌", quote: "산아제한 정책의 광기 속에서 피로 물든 생명의 역사." },
+    { type: "세계문학전집", title: "마왕", author: "미셸 투르니에", quote: "소년들을 사냥하는 전쟁의 광기, 동화적 상상력으로 빚어낸 나치즘의 본질." },
+    { type: "세계문학전집", title: "맨스필드 파크", author: "제인 오스틴", quote: "오직 도덕적 우월성만이 가난한 고아 소녀를 진정한 안주인으로 만들었다." },
+    { type: "세계문학전집", title: "이선 프롬", author: "이디스 워튼", quote: "차갑게 얼어붙은 눈 덮인 시골 마을, 그보다 더 춥고 절망적인 사랑." },
+    { type: "세계문학전집", title: "여름", author: "이디스 워튼", quote: "찌는 듯한 여름의 열기 속에 피어난 짧고 비극적인 욕망." },
+    { type: "세계문학전집", title: "나는 고백한다 1", author: "자우메 카브레", quote: "저주받은 바이올린의 궤적을 따라 유럽의 악을 고발하다." },
+    { type: "세계문학전집", title: "나는 고백한다 2", author: "자우메 카브레", quote: "음악과 예술의 아름다움 뒤에 숨겨진 인간의 소름 끼치는 야만성." },
+    { type: "세계문학전집", title: "나는 고백한다 3", author: "자우메 카브레", quote: "기억이 모두 사라지기 전에 나의 가장 거대한 죄를 고백한다." },
+    { type: "세계문학전집", title: "태엽 감는 새 연대기 1", author: "무라카미 하루키", quote: "고양이가 사라지고 아내가 떠난 후, 세계의 태엽이 풀리기 시작했다." },
+    { type: "세계문학전집", title: "태엽 감는 새 연대기 2", author: "무라카미 하루키", quote: "메마른 우물 바닥에서 과거의 폭력과 현재의 무의식이 교차한다." },
+    { type: "세계문학전집", title: "태엽 감는 새 연대기 3", author: "무라카미 하루키", quote: "벽을 뚫고 타인의 꿈속으로 들어가 마침내 잃어버린 세계를 되찾다." },
+    { type: "세계문학전집", title: "대사들 1", author: "헨리 제임스", quote: "파리의 세련된 유혹 앞에서 신대륙의 청교도적 이성은 마비되었다." },
+    { type: "세계문학전집", title: "대사들 2", author: "헨리 제임스", quote: "늦어버리기 전에 삶을 사시오. 무엇을 하든 중요하지 않소, 살아 있다는 게 중요하지." },
+    { type: "세계문학전집", title: "족장의 가을", author: "가브리엘 가르시아 마르케스", quote: "권력의 정점에서 모든 것을 가졌으나 가장 철저하게 고독했던 독재자의 최후." },
+    { type: "세계문학전집", title: "핏빛 자오선", author: "코맥 매카시", quote: "사막은 피로 물들었고, 악은 자연의 섭리처럼 그들을 지배했다." },
+    { type: "세계문학전집", title: "모두가 예쁜 말들", author: "코맥 매카시", quote: "국경 너머로 향하는 소년들의 말발굽 소리, 서부의 황량한 낭만." },
+    { type: "세계문학전집", title: "국경을 넘어", author: "코맥 매카시", quote: "늑대를 고향으로 돌려보내기 위한 잔혹하고도 아름다운 여정." },
+    { type: "세계문학전집", title: "평원의 도시들", author: "코맥 매카시", quote: "카우보이 시대의 종말과 함께 스러져간 묵직한 사내들의 서사." },
+    { type: "세계문학전집", title: "만년", author: "다자이 오사무", quote: "유서와도 같은 데뷔작, 나의 삶은 처음부터 끝을 향해 곤두박질치고 있었다." },
+    { type: "세계문학전집", title: "반항하는 인간", author: "알베르 카뮈", quote: "나는 반항한다, 고로 우리는 존재한다." },
+    { type: "세계문학전집", title: "악령 1", author: "표도르 도스토옙스키", quote: "사상이라는 악령에 씐 지식인들이 파멸의 춤을 추기 시작했다." },
+    { type: "세계문학전집", title: "악령 2", author: "표도르 도스토옙스키", quote: "구원을 부르짖으며 그들은 기꺼이 살인마저 정당화했다." },
+    { type: "세계문학전집", title: "악령 3", author: "표도르 도스토옙스키", quote: "광기의 끝에서 신은 허무하게 죽고 세계는 불바다가 되었다." },
+    { type: "세계문학전집", title: "태평양을 막는 제방", author: "마르그리트 뒤라스", quote: "바다의 범람 앞에서도 끝내 포기하지 않았던 어머니의 미친듯한 생존기." },
+    { type: "세계문학전집", title: "남아 있는 나날", author: "가즈오 이시구로", quote: "위대한 집사의 품위를 지키기 위해 나는 나의 사랑마저 외면했다." },
+    { type: "세계문학전집", title: "앙리 브륄라르의 생애", author: "스탕달", quote: "가장 솔직한 자서전은 자신의 치부마저 냉정하게 해부하는 것이다." },
+    { type: "세계문학전집", title: "찻집", author: "라오서", quote: "베이징의 낡은 찻집, 격동의 중국 반세기가 그곳을 스쳐 지나갔다." },
+    { type: "세계문학전집", title: "태어나지 않은 아이를 위한 기도", author: "임레 케르테스", quote: "이 끔찍한 세상에 너를 낳지 않은 것은 나의 유일하고 가장 큰 용기였다." },
+    { type: "세계문학전집", title: "서머싯 몸 단편선 1", author: "서머싯 몸", quote: "인간 본성에 대한 예리한 관찰이 빚어낸 서늘한 촌철살인." },
+    { type: "세계문학전집", title: "서머싯 몸 단편선 2", author: "서머싯 몸", quote: "가면을 쓴 신사 숙녀들의 내면을 해부하는 가장 우아한 메스." },
+    { type: "세계문학전집", title: "케이크와 맥주", author: "서머싯 몸", quote: "문단의 허영심을 비웃는 유쾌하고도 씁쓸한 영국식 유머." },
+    { type: "세계문학전집", title: "월든", author: "헨리 데이비드 소로", quote: "나는 삶의 정수를 빨아먹기 위해 숲으로 갔다." },
+    { type: "세계문학전집", title: "모래 사나이", author: "E.T.A. 호프만", quote: "아이의 눈을 파먹는다는 모래 사나이의 환상이 내 이성을 마비시켰다." },
+    { type: "세계문학전집", title: "검은 책 1", author: "오르한 파묵", quote: "사라진 아내를 찾는 미로 속 이스탄불, 모든 이야기는 서로 연결되어 있다." },
+    { type: "세계문학전집", title: "검은 책 2", author: "오르한 파묵", quote: "기억의 문을 열 때마다 이 도시는 끝없이 다른 얼굴을 보여준다." },
+    { type: "세계문학전집", title: "방랑자들", author: "올가 토카르추크", quote: "나의 목적지는 정주가 아니라 이동하는 상태 그 자체에 있다." },
+    { type: "세계문학전집", title: "시여, 침을 뱉어라", author: "김수영", quote: "자유를 위해서는 온몸으로 나아가지 않으면 안 된다." },
+    { type: "세계문학전집", title: "환락의 집 1", author: "이디스 워튼", quote: "사교계의 화려한 불빛은 그녀를 유혹하는 동시에 눈멀게 했다." },
+    { type: "세계문학전집", title: "환락의 집 2", author: "이디스 워튼", quote: "아름다움이라는 자산이 소진되었을 때, 남은 것은 차가운 파멸뿐이었다." },
+    { type: "세계문학전집", title: "달려라 메로스", author: "다자이 오사무", quote: "메로스는 격노했다. 반드시 저 사악한 폭군을 없애야 한다고 결심했다." },
+    { type: "세계문학전집", title: "아버지와 자식", author: "이반 투르게네프", quote: "구시대의 감상과 신세대의 허무주의가 날카롭게 충돌하다." },
+    { type: "세계문학전집", title: "청부 살인자의 성모", author: "페르난도 바예호", quote: "콜롬비아 메데인, 총알이 빗발치는 거리에서 성모에게 기도를 올리다." },
+    { type: "세계문학전집", title: "세피아빛 초상", author: "이사벨 아옌데", quote: "빛바랜 사진 한 장이 칠레의 장대한 역사를 다시 증언한다." },
+    { type: "세계문학전집", title: "사기 열전 1", author: "사마천", quote: "하늘의 도는 과연 옳은 것인가, 그른 것인가." },
+    { type: "세계문학전집", title: "사기 열전 2", author: "사마천", quote: "천하를 다투는 군웅들의 지략과 피비린내 나는 암투." },
+    { type: "세계문학전집", title: "사기 열전 3", author: "사마천", quote: "역사는 승자의 기록이지만, 사마천은 패배자들의 의기도 놓치지 않았다." },
+    { type: "세계문학전집", title: "사기 열전 4", author: "사마천", quote: "필치의 서릿발 아래 인간의 욕망과 죽음이 적나라하게 해부되다." },
+    { type: "세계문학전집", title: "이상 시 선집", author: "이상", quote: "13인의 아해가 도로로 질주하오." },
+    { type: "세계문학전집", title: "어둠 속의 사건", author: "오노레 드 발자크", quote: "납치극의 배후를 쫓는 숨 막히는 추리와 프랑스 혁명기의 그림자." },
+    { type: "세계문학전집", title: "태평천하", author: "채만식", quote: "망해가는 조국에서 홀로 배를 불리는 지주 계급의 역겨운 태평성대." },
+    { type: "세계문학전집", title: "노스트로모 1", author: "조지프 콘래드", quote: "은광을 향한 탐욕이 부패한 남미의 공화국을 집어삼켰다." },
+    { type: "세계문학전집", title: "노스트로모 2", author: "조지프 콘래드", quote: "청렴했던 영웅마저 은화의 번쩍임 앞에서 영혼을 팔고 말았다." },
+    { type: "세계문학전집", title: "제르미날 1", author: "에밀 졸라", quote: "지하 탄광의 지옥 같은 노동 속에서 파업의 불씨가 타오르기 시작했다." },
+    { type: "세계문학전집", title: "제르미날 2", author: "에밀 졸라", quote: "피 흘린 대지 위로 솟아나는 새싹들, 노동자들의 분노는 헛되지 않았다." },
+    { type: "세계문학전집", title: "명인", author: "가와바타 야스나리", quote: "바둑판 위에서 목숨을 걸고 승부하는 옛 명인의 쓸쓸한 퇴장." },
+    { type: "세계문학전집", title: "핀처 마틴", author: "윌리엄 골딩", quote: "차가운 바위 섬에 고립된 인간의 생존을 향한 짐승 같은 집착." },
+    { type: "세계문학전집", title: "사라진 샤베르 대령", author: "오노레 드 발자크", quote: "죽음에서 살아 돌아온 영웅은 자신의 자리가 없어진 현실에 절망했다." },
+    { type: "세계문학전집", title: "빅 서", author: "잭 케루악", quote: "알코올과 명성의 그늘에서 탈출해 찾아간 바닷가의 거대한 허무." },
+    { type: "세계문학전집", title: "코뿔소", author: "외젠 이오네스코", quote: "모든 인간이 코뿔소로 변하는 광기 속에서 나 홀로 끝까지 인간으로 남겠다." },
+    { type: "세계문학전집", title: "블랙박스", author: "아모스 오즈", quote: "증오와 회한으로 가득 찬 편지들이 드러내는 이스라엘 가족의 파탄." },
+    { type: "세계문학전집", title: "고양이 눈 1", author: "마거릿 애트우드", quote: "잔혹했던 소녀 시절의 기억이 고양이 눈구슬처럼 서늘하게 나를 응시한다." },
+    { type: "세계문학전집", title: "고양이 눈 2", author: "마거릿 애트우드", quote: "상처를 마주한 후에야 비로소 그림의 조각들이 하나로 맞춰졌다." },
+    { type: "세계문학전집", title: "도둑 신부 1", author: "마거릿 애트우드", quote: "남편과 연인을 빼앗아간 매혹적이고도 악마적인 친구가 돌아왔다." },
+    { type: "세계문학전집", title: "도둑 신부 2", author: "마거릿 애트우드", quote: "선의와 위선으로 포장된 여성들 간의 잔혹하고 우아한 전쟁." },
+    { type: "세계문학전집", title: "슈니츨러 작품선", author: "아르투어 슈니츨러", quote: "세기말 빈을 배회하는 권태로운 부르주아들의 에로스와 타나토스." },
+    { type: "세계문학전집", title: "세계의 끝과 하드보일드 원더랜드 1", author: "무라카미 하루키", quote: "그림자가 잘려 나간 도시에서 잃어버린 마음을 찾아 헤매다." },
+    { type: "세계문학전집", title: "세계의 끝과 하드보일드 원더랜드 2", author: "무라카미 하루키", quote: "두 개의 평행 세계가 붕괴하는 지점에서 나는 당신을 기억해냈다." },
+    { type: "세계문학전집", title: "멜랑콜리아 I-II", author: "욘 포세", quote: "광기와 예술 사이를 맴도는 고독한 노르웨이 풍경화가의 내면." },
+    { type: "세계문학전집", title: "도적들", author: "프리드리히 실러", quote: "아버지의 배신에 분노한 탕아, 숲속의 도적 떼를 이끌고 복수를 다짐하다." },
+    { type: "세계문학전집", title: "예브게니 오네긴·대위의 딸", author: "알렉산드르 푸시킨", quote: "명예를 지키기 위해 목숨을 건 결투, 그리고 엇갈린 비극적 사랑." },
+    { type: "세계문학전집", title: "초대받은 여자 1", author: "시몬 드 보부아르", quote: "두 사람의 완고한 관계 속에 뛰어든 젊은 이방인이 불러온 파국." },
+    { type: "세계문학전집", title: "초대받은 여자 2", author: "시몬 드 보부아르", quote: "질투는 이성을 파괴하고, 살인은 나의 존재를 증명하는 행위가 되었다." },
+    { type: "세계문학전집", title: "미들마치 1", author: "조지 엘리엇", quote: "지방 소도시의 거미줄처럼 얽힌 인간 군상, 그 누구도 완벽하지 않다." },
+    { type: "세계문학전집", title: "미들마치 2", author: "조지 엘리엇", quote: "소리 없이 세상을 선하게 만드는 것은 기록되지 않은 평범한 삶들 덕분이다." },
+    { type: "세계문학전집", title: "이반 일리치의 죽음", author: "레프 톨스토이", quote: "그의 삶은 가장 단순하고 평범했으며, 그래서 가장 끔찍했다." },
+    { type: "세계문학전집", title: "캔터베리 이야기 1", author: "제프리 초서", quote: "순례 길에 오른 각양각색의 사람들이 풀어놓는 유쾌한 입담의 성찬." },
+    { type: "세계문학전집", title: "캔터베리 이야기 2", author: "제프리 초서", quote: "중세 영국의 위선과 해학을 낱낱이 파헤친 이야기꾼의 걸작." },
+    { type: "세계문학전집", title: "아소무아르(목로주점) 1", author: "에밀 졸라", quote: "압생트의 독한 취기가 세탁부 제르베즈의 소박한 꿈을 부수기 시작했다." },
+    { type: "세계문학전집", title: "아소무아르(목로주점) 2", author: "에밀 졸라", quote: "가난과 알코올은 빈민가의 사람들을 짐승처럼 바닥으로 끌어내렸다." },
+    { type: "세계문학전집", title: "가난한 사람들", author: "표도르 도스토옙스키", quote: "눈물로 얼룩진 편지 속에서 피어난 늙은 관리의 숭고한 짝사랑." },
+    { type: "세계문학전집", title: "마차오 사전 1", author: "한사오궁", quote: "단어 하나하나에 깃든 중국 농촌의 토속적인 기원과 씁쓸한 현실." },
+    { type: "세계문학전집", title: "마차오 사전 2", author: "한사오궁", quote: "마차오 마을의 언어는 그들만의 기이하고도 슬픈 생존 방식이었다." },
+    { type: "세계문학전집", title: "집으로 날아가다", author: "랠프 엘리슨", quote: "재즈와 블루스의 리듬을 타고 고향을 찾아 나선 흑인의 환상적 여정." },
+    { type: "세계문학전집", title: "집으로부터 멀리", author: "피터 케리", quote: "호주의 척박한 땅에서 펼쳐지는 거짓말과 환상으로 얼룩진 가족사." },
+    { type: "세계문학전집", title: "바스커빌가의 사냥개", author: "아서 코넌 도일", quote: "안개 낀 황야에서 들려오는 마성의 개 짖는 소리, 셜록 홈스의 추리가 빛난다." },
+    { type: "세계문학전집", title: "사냥꾼의 스케치", author: "이반 투르게네프", quote: "사냥꾼의 눈에 비친 러시아 농노들의 비참한 삶과 광활한 대자연." },
+    { type: "세계문학전집", title: "필경사 바틀비‧선원 빌리 버드", author: "허먼 멜빌", quote: "안 하는 편을 택하겠습니다. 무기력한 필경사의 가장 강렬한 저항." },
+    { type: "세계문학전집", title: "8월은 악마의 달", author: "에드나 오브라이언", quote: "휴양지의 일탈이 빚어낸 한 여자의 욕망과 참혹한 대가." },
+    { type: "세계문학전집", title: "헌등사", author: "다와다 요코", quote: "오염된 세상에서 불멸을 선고받은 노인과 허약한 아이들의 기이한 디스토피아." },
+    { type: "세계문학전집", title: "색, 계", author: "장아이링", quote: "암살이라는 임무조차 삼켜버린, 숨 막히는 관능과 사랑의 경계." },
+    { type: "세계문학전집", title: "겨울 여행", author: "자우메 카브레", quote: "슈베르트의 선율을 타고 흐르는 인간 존재의 근원적 고독과 슬픔." },
+    { type: "세계문학전집", title: "기억의 빛", author: "마이클 온다치", quote: "제2차 세계대전이 남긴 폐허 속에서 기억의 조각을 더듬어 빛을 찾다." },
+    { type: "세계문학전집", title: "표범", author: "주세페 토마시 디 람페두사", quote: "모든 것이 그대로이기 위해서는 모든 것이 변해야만 한다." },
+    { type: "세계문학전집", title: "크리스마스 캐럴", author: "찰스 디킨스", quote: "스크루지 영감에게 찾아온 세 유령이 구두쇠의 차가운 심장을 녹였다." },
+    { type: "세계문학전집", title: "버진 수어사이드", author: "제프리 유제니디스", quote: "다섯 자매의 미스터리한 연쇄 자살, 남겨진 소년들의 영원한 노스탤지어." },
+    { type: "세계문학전집", title: "미들섹스 1", author: "제프리 유제니디스", quote: "나는 소년이면서 소녀로 태어났다, 돌연변이 유전자가 이끈 장대한 가족사." },
+    { type: "세계문학전집", title: "미들섹스 2", author: "제프리 유제니디스", quote: "성별의 경계를 허물고 마침내 찾아낸 '나'라는 이름의 완벽한 존재." },
+    { type: "세계문학전집", title: "사랑에 대하여", author: "안톤 체호프", quote: "우리는 사랑에 빠졌지만, 끝내 한 걸음을 내딛지 못한 채 남남이 되었다." },
+    { type: "세계문학전집", title: "나?", author: "페터 플람", quote: "전쟁이 끝난 후, 나는 과연 나 자신으로 돌아왔는가." },
+    { type: "세계문학전집", title: "지킬 박사와 하이드 씨의 기이한 사건", author: "로버트 루이스 스티븐슨", quote: "내 안의 추악한 악마를 풀어놓는 달콤한 약물의 유혹." },
+    { type: "세계문학전집", title: "박지원 소설선", author: "박지원", quote: "양반의 위선과 무능을 꼬집는 촌철살인의 호쾌한 웃음." },
+    { type: "세계문학전집", title: "안과 겉‧결혼‧여름", author: "알베르 카뮈", quote: "알제의 눈부신 태양 아래 삶을 향한 지독한 갈망과 허무의 변증법." },
+    { type: "세계문학전집", title: "소중한 저주", author: "제럴드 머네인", quote: "현실보다 더 선명한 마음속 풍경으로 떠나는 기이한 문학적 여행." },
+    { type: "세계문학전집", title: "향성", author: "나탈리 사로트", quote: "일상의 대화 속에 숨겨진 미세한 감정의 파동과 균열들." },
+    { type: "세계문학전집", title: "퀴어", author: "윌리엄 s. 버로스", quote: "환각제와 욕망에 찌든 비트 세대의 적나라하고도 파괴적인 자화상." },
+    { type: "세계문학전집", title: "악수도 없이 헤어졌다", author: "피천득", quote: "순수한 슬픔이 남긴 잔잔한 여운, 인연의 소중함을 말하다." },
+    { type: "세계문학전집", title: "버지니아 울프 단편선", author: "버지니아 울프", quote: "의식의 흐름을 따라 잡히지 않는 일상의 찰나를 완벽하게 포착하다." },
+    { type: "세계문학전집", title: "쓰가루", author: "다자이 오사무", quote: "죽음을 앞두고 떠난 고향 여행, 애증으로 얼룩진 과거와의 화해." },
+    { type: "세계문학전집", title: "사람은 무엇으로 사는가", author: "레프 톨스토이", quote: "인간의 가슴속에는 사랑이 있고, 사람은 결국 사랑으로 살아간다." },
+    { type: "세계문학전집", title: "도련님", author: "나쓰메 소세키", quote: "거짓과 위선이 판치는 세상에 무모하게 돌진하는 순수한 도련님의 활극." },
+    { type: "세계문학전집", title: "골짜기의 백합", author: "오노레 드 발자크", quote: "오직 침묵으로만 고백해야 했던 숭고하고도 치명적인 첫사랑." },
+    { type: "세계문학전집", title: "레볼루셔너리 로드", author: "리처드 예이츠", quote: "특별해지려 했던 부부의 꿈은 교외의 평범함 속에 서서히 질식해갔다." },
+    { type: "세계문학전집", title: "처형인의 노래 1", author: "노먼 메일러", quote: "무자비한 연쇄 살인범, 그는 사회가 만들어낸 괴물인가." },
+    { type: "세계문학전집", title: "처형인의 노래 2", author: "노먼 메일러", quote: "국가의 사형 집행은 또 하나의 폭력인가, 지독하게 냉정한 르포타주." },
+    { type: "세계문학전집", title: "노스탈지아", author: "미르체아 커르터레스쿠", quote: "잃어버린 유년의 기억들이 기괴하고 환상적인 꿈결처럼 펼쳐진다." },
+    { type: "세계문학전집", title: "명심보감", author: "범입본", quote: "마음을 밝히는 보배로운 거울, 천년을 이어온 삶의 지혜." },
+    { type: "세계문학전집", title: "댈러웨이 부인", author: "버지니아 울프", quote: "파티를 준비하는 단 하루의 시간 속에 한 여자의 평생이 담겨 있다." },
+    { type: "세계문학전집", title: "잃어버린 환상 1", author: "오노레 드 발자크", quote: "파리에 갓 상경한 시골 청년의 순수함이 더러운 욕망에 물들기 시작하다." },
+    { type: "세계문학전집", title: "잃어버린 환상 2", author: "오노레 드 발자크", quote: "펜과 잉크는 타인을 짓밟고 일어서는 가장 날카로운 무기가 되었다." },
+    { type: "세계문학전집", title: "잃어버린 환상 3", author: "오노레 드 발자크", quote: "모든 환상이 산산조각 난 후, 남은 것은 쓰디쓴 현실과 환멸뿐." },
+    { type: "세계문학전집", title: "사교계의 영광과 비참 1", author: "오노레 드 발자크", quote: "귀족들의 화려한 가면 뒤에서 암약하는 음모와 배신의 소용돌이." },
+    { type: "세계문학전집", title: "사교계의 영광과 비참 2", author: "오노레 드 발자크", quote: "황금과 권력을 향한 맹목적인 질주 끝에 마주한 파멸의 얼굴." }
+];
+// 🎀 [2026 북클럽 에디션] 데이터 선언 (이 부분이 누락되어 있었습니다)
+const edition2026Data = [
+    { type: "2026 북클럽 에디션", title: "잃어버린 시간을 찾아서 1", author: "마르셀 프루스트", quote: "고전의 문장 속에서 시간과 기억을 마주하며 잃어버린 시간을 다시 발견하다." },
+    { type: "2026 북클럽 에디션", title: "고갱이", author: "민음사 편", quote: "시간, 탐구, 기억, 상상. 사물의 중심이 되는 가장 단단한 고전의 정수." },
+    { type: "2026 북클럽 에디션", title: "세상을 싫어하는 사람의 행복", author: "민음북클럽", quote: "소란스러운 세상의 스위치를 끄고 한 걸음 물러설 때, 완전한 기쁨이 시작된다." },
+    { type: "2026 북클럽 에디션", title: "괴테와의 대화", author: "요한 페터 에커만", quote: "위대한 정신은 고독 속에서 길러지며, 진정한 성장은 멈추지 않는 호기심에서 비롯된다." },
+    { type: "2026 북클럽 에디션", title: "내게 남은 사랑을 드릴게요", author: "이유리 외", quote: "마지막 순간까지 곁에 머문 것은 기꺼이 내어준 다정한 마음들이었다." },
+    { type: "2026 북클럽 에디션", title: "마담 보바리", author: "귀스타브 플로베르", quote: "일상의 권태를 피해 환상 속으로 도피하려 했던 여인의 서글픈 욕망." },
+    { type: "2026 북클럽 에디션", title: "홍계월전", author: "작자 미상", quote: "신첩이 비록 우매하오나 힘을 다하여 폐하의 성은을 갚을까 하나이다." }
+];
+
+
+/* ═══════════════════════════════════════════════════════════════
+   전체 데이터 통합 및 시리즈 메타데이터
+   ═══════════════════════════════════════════════════════════════ */
+const allBooks = [
+  ...bookData,
+  ...ssonsalData,
+  ...worldLitData,
+  ...worldLitData_101_to_200,
+  ...worldLitData_201_to_300,
+  ...worldLitData_301_to_490,
+  ...edition2026Data
+];
+
+// 각 시리즈 내에서 순서대로 번호 매기기 (001, 002 ...)
+// + 선택 기능을 위해 전역 ID 부여
+const seriesCounters = {};
+allBooks.forEach((book, idx) => {
+  seriesCounters[book.type] = (seriesCounters[book.type] || 0) + 1;
+  book._seriesNum = seriesCounters[book.type];
+  book._id = idx;
+});
+
+// 시리즈별 색상/표시 메타데이터
+const seriesMeta = {
+  "세계문학전집":     { color: "var(--c-classic)",  dark: "var(--c-classic-2)",  label: "WORLD LITERATURE",  short: "세계문학전집" },
+  "쏜살문고":         { color: "var(--c-ssonsal)",  dark: "var(--c-ssonsal-2)",  label: "SSONSAL BOOKS",     short: "쏜살문고" },
+  "오늘의젊은작가":   { color: "var(--c-young)",    dark: "var(--c-young-2)",    label: "YOUNG WRITERS",     short: "오늘의젊은작가" },
+  "세계시인선":       { color: "var(--c-poem)",     dark: "var(--c-poem-2)",     label: "WORLD POETRY",      short: "세계시인선" },
+  "2026 북클럽 에디션": { color: "var(--c-club)",   dark: "var(--c-club-2)",     label: "BOOK CLUB · 2026",  short: "2026 북클럽" }
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   렌더링
+   ═══════════════════════════════════════════════════════════════ */
+const grid = document.getElementById("bookGrid");
+const modal = document.getElementById("quoteModal");
+
+// 통계 표시
+function renderStats() {
+  const total = allBooks.length;
+  const counts = {};
+  allBooks.forEach(b => counts[b.type] = (counts[b.type] || 0) + 1);
+
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="stat-num">${total}</div><div class="stat-label">Volumes</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Series</div></div>
+    <div class="stat"><div class="stat-num">1966</div><div class="stat-label">Est.</div></div>
+  `;
+
+  // 필터 버튼 카운트
+  document.getElementById('cnt-전체').textContent = ` ${total}`;
+  Object.keys(counts).forEach(k => {
+    const el = document.getElementById(`cnt-${k}`);
+    if (el) el.textContent = ` ${counts[k]}`;
+  });
+}
+
+// 제목 길이에 따라 표지 글자 크기 결정
+function titleSizeClass(title) {
+  const len = title.length;
+  if (len > 18) return 'extra-long';
+  if (len > 11) return 'long';
+  return '';
+}
+
+function renderBooks(dataArray) {
+  grid.innerHTML = "";
+
+  if (dataArray.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-symbol">✦</div>
+        <div class="empty-text">검색 결과가 없습니다</div>
+      </div>`;
+    document.getElementById('resultCount').textContent = '0 volumes';
+    return;
+  }
+
+  document.getElementById('resultCount').textContent =
+    `${dataArray.length} volume${dataArray.length > 1 ? 's' : ''}`;
+
+  const frag = document.createDocumentFragment();
+
+  dataArray.forEach((book, i) => {
+    const meta = seriesMeta[book.type] || seriesMeta["세계문학전집"];
+    const num = String(book._seriesNum).padStart(3, '0');
+    const isSelected = isBookSelected(book);
+    const selectOrder = selectedOrder(book);
+
+    const card = document.createElement("div");
+    card.className = "book-card" + (isSelected ? " selected" : "");
+    card.dataset.bookId = book._id;
+    card.style.animationDelay = `${Math.min(i * 0.02, 0.8)}s`;
+
+    card.innerHTML = `
+      <div class="select-mark">${selectOrder || '✓'}</div>
+      <div class="cover" style="--series-color: ${meta.color}; background: linear-gradient(155deg, ${meta.color} 0%, ${meta.dark} 100%);">
+        <div class="cover-inner">
+          <div class="cover-series">
+            <span>${meta.short}</span>
+            <span class="num">№ ${num}</span>
+          </div>
+          <div class="cover-title ${titleSizeClass(book.title)}">${book.title}</div>
+          <div class="cover-divider"></div>
+          <div class="cover-author">${book.author}</div>
+          <div class="cover-publisher">MINUMSA</div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-title">${book.title}</div>
+        <div class="card-author">${book.author}</div>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      if (selectionMode) {
+        toggleBookSelection(book);
+      } else {
+        openModal(book);
+      }
+    });
+    frag.appendChild(card);
+  });
+
+  grid.appendChild(frag);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   필터 & 검색
+   ═══════════════════════════════════════════════════════════════ */
+let currentFilter = '전체';
+
+function filterBooks(category, btn) {
+  document.getElementById('searchInput').value = '';
+  currentFilter = category;
+
+  // 활성 버튼 표시
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  document.getElementById('currentFilter').textContent =
+    category === '전체' ? '전체 도서' : category;
+
+  const data = category === '전체'
+    ? allBooks
+    : allBooks.filter(b => b.type === category);
+
+  renderBooks(data);
+  window.scrollTo({ top: document.querySelector('.result-meta').offsetTop - 20, behavior: 'smooth' });
+}
+
+function searchBooks() {
+  const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+
+  if (!keyword) {
+    // 검색어가 비어있으면 현재 필터로 복귀
+    const data = currentFilter === '전체'
+      ? allBooks
+      : allBooks.filter(b => b.type === currentFilter);
+    renderBooks(data);
+    document.getElementById('currentFilter').textContent =
+      currentFilter === '전체' ? '전체 도서' : currentFilter;
+    return;
+  }
+
+  const searched = allBooks.filter(b =>
+    b.title.toLowerCase().includes(keyword) ||
+    b.author.toLowerCase().includes(keyword)
+  );
+
+  document.getElementById('currentFilter').textContent = `검색: "${keyword}"`;
+  renderBooks(searched);
+}
+
+// 필터 버튼 이벤트 연결
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => filterBooks(btn.dataset.filter, btn));
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   모달
+   ═══════════════════════════════════════════════════════════════ */
+function openModal(book) {
+  const meta = seriesMeta[book.type] || seriesMeta["세계문학전집"];
+  const num = String(book._seriesNum).padStart(3, '0');
+
+  document.getElementById('modalSeries').innerHTML =
+    `<span style="color:${meta.color}">${meta.short}</span> · № ${num}`;
+  document.getElementById('modalTitle').textContent = book.title;
+  document.getElementById('modalAuthor').textContent = book.author;
+  document.getElementById('modalQuote').textContent = book.quote;
+
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modal.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// ESC로 닫기
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (modal.style.display === 'flex') closeModal();
+  else if (document.getElementById('libraryModal').style.display === 'block') closeLibrary();
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   ★ 서재 만들기 — 선택 로직
+   ═══════════════════════════════════════════════════════════════ */
+let selectionMode = false;
+
+// classics 그룹 = 세계문학전집 + 쏜살문고 + 오늘의젊은작가 + 세계시인선
+// club    그룹 = 2026 북클럽 에디션
+const CLUB_TYPE = "2026 북클럽 에디션";
+const MAX_PER_GROUP = 3;
+
+const selections = {
+  classics: [],  // 책 객체들이 순서대로 담김 (최대 3)
+  club: []
+};
+
+function groupOf(book) {
+  return book.type === CLUB_TYPE ? 'club' : 'classics';
+}
+
+function isBookSelected(book) {
+  const g = groupOf(book);
+  return selections[g].some(b => b._id === book._id);
+}
+
+// 선택 순서 (1, 2, 3). 선택 안됨이면 null
+function selectedOrder(book) {
+  const g = groupOf(book);
+  const idx = selections[g].findIndex(b => b._id === book._id);
+  return idx >= 0 ? (idx + 1) : null;
+}
+
+function toggleBookSelection(book) {
+  const g = groupOf(book);
+  const idx = selections[g].findIndex(b => b._id === book._id);
+
+  if (idx >= 0) {
+    // 이미 선택된 책 → 선택 해제
+    selections[g].splice(idx, 1);
+  } else {
+    // 새로 선택
+    if (selections[g].length >= MAX_PER_GROUP) {
+      showToast(
+        g === 'club'
+          ? '2026 북클럽은 3권까지만 선택할 수 있습니다'
+          : '문학 선집은 3권까지만 선택할 수 있습니다'
+      );
+      return;
+    }
+    selections[g].push(book);
+  }
+
+  updateCardVisual(book);
+  renderSelectionBar();
+}
+
+// 카드 시각 상태만 갱신 (전체 리렌더 안함 → 애니메이션 깔끔)
+function updateCardVisual(book) {
+  // 같은 책이 중복 렌더된 경우(이론상 없음)까지 고려해 모두 갱신
+  document.querySelectorAll(`.book-card[data-book-id="${book._id}"]`).forEach(card => {
+    const order = selectedOrder(book);
+    if (order) {
+      card.classList.add('selected');
+      card.querySelector('.select-mark').textContent = order;
+    } else {
+      card.classList.remove('selected');
+    }
+  });
+
+  // 같은 그룹의 다른 선택된 책들도 순서가 재조정 됐을 수 있음
+  const g = groupOf(book);
+  selections[g].forEach((b, i) => {
+    document.querySelectorAll(`.book-card[data-book-id="${b._id}"] .select-mark`)
+      .forEach(m => m.textContent = i + 1);
+  });
+}
+
+function toggleSelectionMode() {
+  selectionMode = !selectionMode;
+  document.body.classList.toggle('selection-mode', selectionMode);
+
+  const btnText = document.getElementById('modeToggleText');
+  if (selectionMode) {
+    btnText.textContent = '선택 종료';
+    renderSelectionBar();
+    // 선택 모드 진입 시 검색/필터 초기화하여 혼동 방지
+    showToast('책 표지를 클릭해 3권씩 골라보세요');
+  } else {
+    btnText.textContent = '나만의 북클럽 서재 만들기';
+  }
+}
+
+function resetSelections() {
+  selections.classics = [];
+  selections.club = [];
+  // 전체 카드 시각 초기화
+  document.querySelectorAll('.book-card.selected').forEach(c => c.classList.remove('selected'));
+  renderSelectionBar();
+}
+
+function renderSelectionBar() {
+  const nC = selections.classics.length;
+  const nK = selections.club.length;
+
+  // 진행 표시 갱신 — innerHTML을 한 번에 설정하고 done 클래스도 토글
+  const setProgress = (id, n) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = n === MAX_PER_GROUP
+      ? `<span class="done">${n} / 3</span>`
+      : `${n} / 3`;
+    el.classList.toggle('done', n === MAX_PER_GROUP);
+  };
+  setProgress('progClassics', nC);
+  setProgress('progClub', nK);
+
+  // 썸네일 렌더
+  renderThumbs('thumbsClassics', selections.classics);
+  renderThumbs('thumbsClub', selections.club);
+
+  // 완성 버튼 상태
+  const completeBtn = document.getElementById('completeBtn');
+  const ready = nC === MAX_PER_GROUP && nK === MAX_PER_GROUP;
+  completeBtn.disabled = !ready;
+  completeBtn.textContent = ready ? '✦ 완성하기' : '완성하기';
+}
+
+function renderThumbs(containerId, arr) {
+  const el = document.getElementById(containerId);
+  let html = '';
+  for (let i = 0; i < MAX_PER_GROUP; i++) {
+    const book = arr[i];
+    if (book) {
+      const meta = seriesMeta[book.type];
+      html += `<div class="sel-thumb" title="${book.title} / ${book.author}"
+                     style="background: linear-gradient(155deg, ${meta.color}, ${meta.dark});"
+                     onclick="openModal(allBooks[${book._id}])"></div>`;
+    } else {
+      html += '<div class="sel-thumb sel-thumb-empty"></div>';
+    }
+  }
+  el.innerHTML = html;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ★ 완성된 서재 모달
+   ═══════════════════════════════════════════════════════════════ */
+function showLibrary() {
+  const body = document.getElementById('libraryBody');
+  body.innerHTML = `
+    ${renderLibrarySection('문학 선집 · Literature Selection', selections.classics)}
+    ${renderLibrarySection('2026 북클럽 · Book Club Edition', selections.club)}
+  `;
+  document.getElementById('libraryModal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function renderLibrarySection(title, books) {
+  const items = books.map(book => {
+    const meta = seriesMeta[book.type];
+    const num = String(book._seriesNum).padStart(3, '0');
+    const shortTitle = book.title.length > 14 ? book.title.slice(0, 14) + '…' : book.title;
+    return `
+      <div class="library-item">
+        <div class="library-item-cover" style="background: linear-gradient(155deg, ${meta.color}, ${meta.dark});">
+          <div class="cv-series">${meta.short}</div>
+          <div class="cv-title">${shortTitle}</div>
+        </div>
+        <div class="library-item-body">
+          <div class="li-series">${meta.short} · № ${num}</div>
+          <div class="li-title">${book.title}</div>
+          <div class="li-author">${book.author}</div>
+          <div class="li-quote">${book.quote}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="library-section">
+      <div class="library-section-head">
+        <span class="library-section-title">${title}</span>
+        <span class="library-section-count">${books.length} / 3</span>
+      </div>
+      <div class="library-list">${items}</div>
+    </div>
+  `;
+}
+
+function closeLibrary() {
+  document.getElementById('libraryModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+/* ═══ 토스트 ═══ */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   초기화
+   ═══════════════════════════════════════════════════════════════ */
+renderStats();
+renderBooks(allBooks);
+renderSelectionBar();
+</script>
+</body>
+</html>
